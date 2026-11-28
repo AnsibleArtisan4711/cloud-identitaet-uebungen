@@ -1,0 +1,38 @@
+
+## 1. Geräteidentität: Registrierungsarten und Vertrauen (Zuordnung, Fachwissen)
+Registriert (privates Gerät)                               Vertrauen niedrig
+Entra-eingebunden (Firmengerät, nur Cloud)                 Vertrauen hoch
+Hybrid eingebunden (Firmengerät, lokales AD und Cloud)     Vertrauen hoch
+
+## 2. Compliance-Richtlinie: Gerätezustand gegen Regeln prüfen (erfundene Regeln und Geräte)
+pc-01   konform
+pc-02   NICHT KONFORM: Betriebssystem zu alt
+mac-03  NICHT KONFORM: Festplatte nicht verschlüsselt
+
+## 3. Anforderung „konformes Gerät“: Zugriff je Gerät (Modell)
+pc-01  -> Zugriff mit Anforderungen erfüllt
+pc-02  -> Anforderung offen
+
+## 4. „Konform ODER hybrid eingebunden“: Auswahl mit ODER-Logik (Modell)
+konform True  hybrid False -> Zugriff mit Anforderungen erfüllt
+konform False hybrid True  -> Zugriff mit Anforderungen erfüllt
+konform False hybrid False -> Anforderung offen
+Die Wahl „eine der Anforderungen“ oder „alle Anforderungen“ ist eine Einstellung der Richtlinie (Fachwissen).
+
+## 5. Gerätefilter: Richtlinie nach Geräteeigenschaft ein- oder ausschließen (Regelmodell)
+Ausgeschlossen vom Gerätezwang (Modell = Kiosk): ['kiosk-1']
+
+## 6. Plattformbedingungen: unterstützte und unbekannte Plattformen (Modell)
+windows    -> Keine Richtlinie
+ios        -> Keine Richtlinie
+unbekannt  -> Blockiert
+
+## 7. App-Schutzrichtlinien: Daten in Apps auf privaten Geräten schützen (Prüfliste)
+Kopieren in private Apps verhindern        gesetzt
+PIN für die App                            gesetzt
+Löschen der Firmendaten bei Verlust        FEHLT
+
+## 8. Fehlersuche Geräte: Symptom zu Prüfschritt
+Gerät gilt als nicht konform               -> welche Regel, Zeitpunkt der letzten Synchronisation
+Zugriff trotz konformem Gerät verweigert   -> Geräte-ID im Anmeldeprotokoll, Browser (Zertifikat), Plattform
+Gerät erscheint doppelt                    -> Registrierung gegen Einbindung, alte Einträge bereinigen

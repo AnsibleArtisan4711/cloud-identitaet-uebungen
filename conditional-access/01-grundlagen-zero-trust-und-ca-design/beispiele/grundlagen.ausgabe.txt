@@ -1,0 +1,49 @@
+
+## 1. Signale, Bedingungen und Controls: Anmeldung gegen eine Richtlinie auswerten (Lernmodell)
+ohne MFA : Anforderung offen
+mit MFA  : Zugriff mit Anforderungen erfüllt
+Eine Richtlinie wirkt erst nach der ersten Anmeldung (Kennwort); sie wertet Signale aus (wer, was, woher, welches Gerät) und verlangt Anforderungen oder blockiert. Das Modell vereinfacht stark.
+
+## 2. Lizenzierung und Voraussetzungen: Checkliste (Fachwissen, nicht geprüft)
+Entra-ID-Lizenz mit Conditional Access für die betroffenen Benutzer      ok
+Sicherheitsstandardeinstellungen abgeschaltet (sonst Konflikt)           ok
+Zwei Notfallkonten vorhanden                                             FEHLT
+Bericht-Modus für den Start geplant                                      ok
+Welche Lizenz welche Funktion freischaltet, wurde nicht geprüft; die Lizenzbedingungen stehen bei Microsoft.
+
+## 3. Lebenszyklus einer Richtlinie: Aus, Nur Bericht, An (Auswirkung auf dieselbe Anmeldung)
+aus      -> Keine Richtlinie []
+bericht  -> Keine Richtlinie ['CA010-Block-Sperrland würde blockieren']
+an       -> Blockiert ['CA010-Block-Sperrland: Block']
+
+## 4. Namensschema: Richtlinien nach Muster prüfen (CAnnn-Ziel-Bedingung-Control)
+CA001-Alle-Apps-MFA                ok
+CA010-Admins-PhishingResistent     ok
+neue richtlinie 2                  entspricht nicht dem Schema
+CA011-Gaeste-MFA                   ok
+Test_Max                           entspricht nicht dem Schema
+Das Schema ist ein Beispiel; wichtig ist ein einheitliches, dokumentiertes Muster mit Nummer und Zweck.
+
+## 5. Notfallkonten (Break-Glass): sind sie von allen Richtlinien ausgenommen? (Prüfung, erfundene Richtlinien)
+CA001  fehlt: nichts
+CA002  fehlt: ['bg-2']
+CA003  fehlt: ['bg-1', 'bg-2']
+Notfallkonten werden aus (fast) allen Richtlinien ausgenommen und eng überwacht; die genaue Praxis (ein Konto ohne MFA oder mit phishingresistenter Methode) ist Fachwissen und nicht geprüft.
+
+## 6. Richtlinienkonflikte: mehrere Richtlinien treffen zu (alle Anforderungen gelten, Block gewinnt)
+('Anforderung offen', ['CA001-MFA verlangt mfa (erfüllt)', 'CA020-Compliant-Admins verlangt compliant (OFFEN)'])
+Zugriff mit Anforderungen erfüllt
+Blockiert
+Die Regel „alle zutreffenden Richtlinien müssen erfüllt werden, Block gewinnt“ ist Fachwissen und im Modell nachgebaut.
+
+## 7. Erstes Zielbild: Baseline-Richtlinien und Abdeckung der Benutzergruppen (Rechnung)
+MFA für alle                       Zielgruppe alle    1200 Konten
+Admins phishingresistent           Zielgruppe admins    15 Konten
+Alt-Authentifizierung blockieren   Zielgruppe alle    1200 Konten
+Gäste MFA                          Zielgruppe gaeste    80 Konten
+
+## 8. Entwurf als Tabelle: Signal, Bedingung, Control je Richtlinie (zum Ausfüllen)
+Nr.          Zielgruppe/Apps            Bedingung                      Control
+CA001        Alle / alle Apps           immer                          MFA
+CA010        Admins / Portale           immer                          phishingresistente MFA
+CA030        Alle / alle Apps           Client = Legacy                Block

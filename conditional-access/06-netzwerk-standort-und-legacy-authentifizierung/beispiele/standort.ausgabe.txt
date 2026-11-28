@@ -1,0 +1,37 @@
+
+## 1. Benannte Orte: Anmelde-Adressen den Orten zuordnen (Modell mit Dokumentationsadressen)
+203.0.113.50   -> Firmennetz
+198.51.100.7   -> Partnerbüro
+192.0.2.9      -> Sperrland
+8.8.8.8        -> unbekannt
+
+## 2. Standortbasierte MFA: im Firmennetz keine MFA, sonst MFA (Modell)
+203.0.113.50   -> Keine Richtlinie
+8.8.8.8        -> Anforderung offen
+Eine Ausnahme für das Firmennetz setzt Vertrauen in die Adresse; das ist nach dem Zero-Trust-Gedanken nur eingeschränkt sinnvoll (Fachwissen).
+
+## 3. Blockieren nach Land: Sperrland blockiert (Modell, erfundene Länderzuordnung)
+anna  192.0.2.9      -> Blockiert
+ben   192.0.2.9      -> Keine Richtlinie
+anna  203.0.113.50   -> Keine Richtlinie
+Die Zuordnung Adresse zu Land stammt bei Microsoft von einem Datenbestand und ist nicht fehlerfrei (Fachwissen); hier ist sie erfunden.
+
+## 4. VPN und Zero-Trust-Zugriff: die sichtbare Adresse ändert sich (Wirkung auf Ortsbedingungen)
+direkt von zu Hause      sichtbare Adresse 8.8.8.8        -> Ort unbekannt
+über das Firmen-VPN      sichtbare Adresse 203.0.113.50   -> Ort Firmennetz
+
+## 5. Legacy-Authentifizierung erkennen: Anmeldeprotokoll nach Clientart auswerten (erfundene Zeilen)
+Anmeldungen mit alten Protokollen je Benutzer: {'ben': 2, 'scanner': 1}
+
+## 6. Legacy-Authentifizierung blockieren: Wirkung zuerst im Bericht-Modus (Modell)
+bericht  -> ('Keine Richtlinie', ['CA070-Block-Legacy würde blockieren'])
+an       -> ('Blockiert', ['CA070-Block-Legacy: Block'])
+
+## 7. IPv6 und wechselnde Adressen: Netzbereiche statt Einzeladressen (Rechnung)
+IPv6-Bereich 2001:db8:10::/48 enthält 1208925819614629174706176 Adressen; Beispiel 2001:db8:10:5::1 im Bereich: True
+Wechselnde Adressen (Mobilfunk, Heimarbeit) lassen sich nicht sinnvoll als Einzelliste pflegen.
+
+## 8. Fehlersuche Standort: Symptom zu Prüfschritt
+Benutzer im Büro wird nach MFA gefragt     -> sichtbare Adresse im Protokoll, Eintrag der benannten Orte, IPv6
+Reisender wird blockiert                   -> Ausnahmegruppe, Ort laut Protokoll, befristete Freigabe
+Dienst mit altem Protokoll fällt aus       -> Anmeldeprotokoll Clientart, Ablösung planen, Ausnahme befristen

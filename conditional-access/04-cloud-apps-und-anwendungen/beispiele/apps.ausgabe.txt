@@ -1,0 +1,40 @@
+
+## 1. Cloud-App-Auswahl: Richtlinie für alle Apps gegen Richtlinie für einzelne Apps (Abdeckung)
+Exchange      einzeln: Anforderung offen     alle: Anforderung offen
+SharePoint    einzeln: Keine Richtlinie      alle: Anforderung offen
+Azure Portal  einzeln: Keine Richtlinie      alle: Anforderung offen
+Eine Richtlinie für alle Apps vermeidet Lücken; Ausnahmen sind dann bewusst, nicht versehentlich.
+
+## 2. Abhängigkeiten zwischen Microsoft-365-Apps: Wirkung einer Richtlinie auf Folge-Apps (Modell, erfundene Abhängigkeit)
+Richtlinie nur für Exchange wirkt indirekt auf: ['Teams', 'Outlook']
+Welche App von welcher abhängt, ist Fachwissen und nicht geprüft; sieh es im Anmeldeprotokoll nach.
+
+## 3. Azure-Verwaltung absichern: eigene Richtlinie für Portale und Verwaltungsschnittstellen (Modell)
+('Anforderung offen', ['CA012-Azure-Verwaltung verlangt mfa UND compliant (OFFEN)'])
+Zugriff mit Anforderungen erfüllt
+
+## 4. Lokale Apps über Anwendungsproxy: Veröffentlichung und Richtlinie (Ablaufmodell)
+1 Anwendung lokal betreiben
+2 Connector im Rechenzentrum installieren
+3 Anwendung in der Cloud-Verwaltung veröffentlichen
+4 Richtlinie auf die veröffentlichte App anwenden
+Der Anwendungsproxy und die Einrichtung wurden nicht ausgeführt; das Modell zeigt nur die Schritte (Fachwissen).
+
+## 5. Authentifizierungskontext: Schutz einer Aktion statt einer App (Modell)
+Dokument lesen                   normale Richtlinie
+Vertrauliche Bibliothek öffnen   c1: starke Authentifizierung
+Export aller Daten               c1: starke Authentifizierung
+
+## 6. SaaS-Integration: Einmalanmeldung und Richtlinienabdeckung (Inventar, erfundene Apps)
+Personal-SaaS  Einmalanmeldung True  Richtlinie greift True  ok
+Alt-Tool       Einmalanmeldung False Richtlinie greift False Lücke
+CRM            Einmalanmeldung True  Richtlinie greift False Lücke
+
+## 7. Ausschlüsse von Apps dokumentieren: Pflichtangaben prüfen (Modell)
+Alt-Tool  ok
+CRM       unvollständig: grund, bis, besitzer
+
+## 8. Fehlerbilder bei App-Zugriff: Symptom zu Prüfschritt
+Zugriff nur in einer App blockiert   -> Anmeldeprotokoll: welche Richtlinie, welche App-ID
+Schleife bei der Anmeldung           -> Abhängige Apps, Gerätestatus, Token
+Lokale App nicht erreichbar          -> Connector, Name, Richtlinie

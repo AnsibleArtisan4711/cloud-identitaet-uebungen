@@ -1,0 +1,38 @@
+
+## 1. Sitzungssteuerung: Zugriff erlaubt, aber mit Einschränkungen (Modell)
+verwaltetes Gerät    -> voller Zugriff
+privates Gerät       -> nur Ansicht im Browser, kein Herunterladen
+Sitzungssteuerungen setzen voraus, dass der Dienst sie unterstützt (Fachwissen, nicht geprüft).
+
+## 2. Von der App erzwungene Einschränkungen: Gerätestatus wird an die App gemeldet (Ablaufmodell)
+1 Benutzer meldet sich an
+2 Richtlinie meldet „nicht verwaltetes Gerät“ an die App
+3 App begrenzt Funktionen (z. B. kein Download)
+
+## 3. Defender for Cloud Apps: Sitzungsrichtlinie leitet den Verkehr über einen Proxy (Modell der Entscheidung)
+hochgeladene Datei mit „vertraulich“     -> blockieren
+normale Datei                            -> erlauben
+Download auf unverwaltetes Gerät         -> blockieren
+Die Funktionen und Lizenzen von Defender for Cloud Apps wurden nicht geprüft; hier ist nur die Entscheidungsidee gezeigt.
+
+## 4. Anmeldehäufigkeit: wie oft muss sich ein Benutzer neu anmelden? (Rechnung, erfundene Intervalle)
+Aufforderungen je Benutzer und Jahr bei 90 Tagen: 4; bei 1 Tag: 365
+Hochrisiko-Apps: kurzes Intervall; normale Apps: langes Intervall; verwaltete Geräte: oft länger.
+
+## 5. Dauerhafte Browser-Sitzung: Wirkung auf gemeinsam genutzte Geräte (Entscheidung)
+persönlicher Laptop            dauerhaft möglich
+Kiosk oder gemeinsames Gerät   nie dauerhaft
+
+## 6. Fortlaufende Zugriffsauswertung: Tokenlebensdauer gegen Sperrereignis (Zeitmodell)
+Ohne Echtzeit-Auswertung: Zugriff bis Minute 60 nach Sperre bei Minute 12 => weitere 48 Minuten
+Mit Echtzeit-Auswertung: Sperre wirkt nach wenigen Minuten (Dienst muss das unterstützen, Fachwissen).
+
+## 7. Tokenschutz: an das Gerät gebundene Tokens (Modell: gestohlenes Token an anderem Gerät)
+Gerät A         Bindung gültig: True
+anderes Gerät   Bindung gültig: False
+Das Modell zeigt nur die Idee der Bindung eines Tokens an einen Schlüssel; die tatsächliche Umsetzung und die unterstützten Apps und Plattformen wurden nicht geprüft.
+
+## 8. Fehlersuche Sitzung: Symptom zu Prüfschritt
+Benutzer muss sich zu oft anmelden     -> Anmeldehäufigkeit, dauerhafte Sitzung, Gerätezustand
+Download trotz Richtlinie möglich      -> Dienst unterstützt die Steuerung, Richtlinienumfang, Gerätestatus
+Zugriff nach Sperre noch möglich       -> Tokenlebensdauer, Echtzeit-Auswertung unterstützt?

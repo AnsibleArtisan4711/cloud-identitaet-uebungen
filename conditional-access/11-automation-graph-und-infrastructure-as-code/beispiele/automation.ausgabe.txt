@@ -1,0 +1,36 @@
+
+## 1. Graph-Modell: eine Richtlinie als JSON-Dokument (erfundene, vereinfachte Struktur)
+['apps', 'benutzer', 'gewaehren', 'name', 'zustand']
+Ausgeschlossen: ['bg-1', 'bg-2']
+Die echte Graph-Struktur für Richtlinien unterscheidet sich (andere Feldnamen); sie wurde nicht gelesen. Das Modell zeigt nur, dass Richtlinien als Daten behandelbar sind.
+
+## 2. Export und Sicherung: alle Richtlinien als Dateien mit Prüfsumme (Modell)
+CA001.json 9691483a36ca
+CA070.json 9691483a36ca
+
+## 3. Policy-as-Code: Datei gegen Regeln prüfen (Schema-Prüfung, erfundene Regeln)
+Befunde: keine
+
+## 4. Soll gegen Ist: Abweichung (Drift) zwischen Datei und Tenant erkennen (Modell)
+CA001  soll an       ist an       ok
+CA070  soll an       ist bericht  ABWEICHUNG
+CA090  soll an       ist None     fehlt im Tenant
+CA099  soll None     ist an       nicht in der Datei
+
+## 5. Infrastructure as Code (Konzept): geplante Änderungen anzeigen, bevor sie angewendet werden (Plan-Modell)
+~ ändern: CA070 bericht -> an
+Terraform und die zugehörigen Anbieter waren nicht installiert und wurden nicht ausgeführt.
+
+## 6. Änderungsprüfung: sperrt die neue Richtlinie alle aus? (Test mit Beispielanmeldungen)
+bg-1   -> Blockiert
+anna   -> Blockiert
+Wenn das Notfallkonto blockiert wird, darf die Änderung nicht eingespielt werden.
+
+## 7. Geheimnisse und Berechtigungen für die Automatisierung: Prüfliste (Modell)
+Zugriff über Zertifikat oder verwaltete Identität statt Geheimnis ok
+Berechtigung nur für Richtlinien lesen und schreiben             PRÜFEN
+Geheimnisse im Tresor, nicht in Skripten                         ok
+Aktionen werden protokolliert                                    ok
+
+## 8. Zurückrollen: Zustand aus dem Export wiederherstellen und vergleichen (Modell)
+Aktuell: {'CA070': 'bericht'} -> Wiederherstellung aus Export: {'CA070': 'an'} ; Unterschied: {'CA070': ('bericht', 'an')}

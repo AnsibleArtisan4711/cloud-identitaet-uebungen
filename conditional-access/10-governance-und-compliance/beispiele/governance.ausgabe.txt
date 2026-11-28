@@ -1,0 +1,43 @@
+
+## 1. Governance-Modell: Rollen und Zuständigkeiten (RACI-Tabelle als Beispiel)
+Aufgabe                    Betrieb    Sicherheit Fachbereich
+Richtlinie entwerfen       C          A/R        C         
+Richtlinie aktivieren      R          A          I         
+Ausnahme genehmigen        C          R          A         
+Review durchführen         R          A          C         
+R = durchführend, A = verantwortlich, C = konsultiert, I = informiert
+
+## 2. Standardkatalog: Soll-Richtlinien gegen vorhandene vergleichen (Lückenanalyse)
+Fehlt im Tenant: ['Admins phishingresistent', 'Geräte-Compliance für Verwaltung', 'Risiko-MFA']
+Abdeckung des Katalogs: 50 %
+
+## 3. Ausnahmeverwaltung: Register mit Ablaufdatum und Besitzer (Stichtag 2026-11-28)
+E-001  svc-scanner  ok
+E-002  tom          abgelaufen
+E-003  ben          kein Besitzer
+
+## 4. Compliance-Zuordnung: Anforderung zu Richtlinie (Beispielkatalog, keine echte Norm)
+ANF-01 Starke Authentifizierung für alle       CA001
+ANF-02 Schutz privilegierter Konten            CA010
+ANF-03 Keine veralteten Protokolle             CA070
+ANF-04 Zugriff nur von verwalteten Geräten     LÜCKE
+Der Katalog ist erfunden; die Zuordnung zu Normen (z. B. ISO 27001, BSI) wurde nicht geprüft.
+
+## 5. Änderungsmanagement: Pflichtangaben im Änderungsantrag prüfen (formal)
+Fehlende Angaben: ['genehmiger']
+Vier-Augen-Prinzip: Genehmiger muss von Ausführendem verschieden sein
+
+## 6. Richtlinien-Review: Richtlinien ohne Treffer in 90 Tagen (Kandidaten zur Prüfung, erfundene Zahlen)
+CA070  Treffer in 90 Tagen:      0 -> prüfen (obsolet oder zu eng?)
+CA090  Treffer in 90 Tagen:      3 
+CA010  Treffer in 90 Tagen:     85 
+CA001  Treffer in 90 Tagen:  12000 
+
+## 7. Minimale Rechte für die Verwaltung: wer darf Richtlinien ändern? (Rollenprüfung)
+anna  Conditional-Access-Administrator   ok
+ben   Globaler Administrator             prüfen: sehr hohe Rolle
+cem   Sicherheitsleser                   ok
+Welche Rolle welche Aktion erlaubt, steht in der Microsoft-Dokumentation (hier nicht geprüft).
+
+## 8. Bericht für das Management: Kennzahlen als Text (Beispielwerte)
+Zusammenfassung: MFA-Abdeckung 96 %, 3 offene Ausnahmen, 14 aktive Richtlinien, 1 überfälliges Review.

@@ -1,0 +1,39 @@
+
+## 1. Benutzerrisiko gegen Anmelderisiko: Unterschied und Anforderung (Gegenüberstellung)
+Anmelderisiko  diese Anmeldung wirkt verdächtig (z. B. ungewöhnlicher Ort)    -> MFA verlangen
+Benutzerrisiko das Konto gilt als möglicherweise kompromittiert               -> Kennwortänderung verlangen oder sperren
+
+## 2. Risikostufen: Richtlinie ab einer Stufe (Modell mit niedrig, mittel, hoch)
+keins    -> Keine Richtlinie
+niedrig  -> Keine Richtlinie
+mittel   -> Anforderung offen
+hoch     -> Anforderung offen
+
+## 3. Risikobasierte MFA: normal ohne MFA im Firmennetz, bei Risiko mit MFA (Kombination, Modell)
+203.0.113.50   Risiko keins  -> Keine Richtlinie
+203.0.113.50   Risiko hoch   -> Anforderung offen
+8.8.8.8        Risiko keins  -> Anforderung offen
+
+## 4. Kennwortänderung bei hohem Benutzerrisiko (Selbstbehebung, Modell)
+Anforderung offen
+Zugriff mit Anforderungen erfüllt
+Die Selbstbehebung setzt voraus, dass Selbstbedienung für Kennwörter eingerichtet ist (Fachwissen); sonst bleibt nur Blockieren und Helpdesk.
+
+## 5. Warnungen aus Identity Protection: sortieren nach Risiko und Alter (erfundene Meldungen)
+anna   Risiko hoch     offen seit  2 Tagen
+cem    Risiko mittel   offen seit  5 Tagen
+ben    Risiko niedrig  offen seit 30 Tagen
+
+## 6. Gäste und externe Risiken: Regeln für Gäste getrennt (Modell)
+gaeste       Risiko hoch    -> Blockiert
+gaeste       Risiko niedrig -> Keine Richtlinie
+vertrieb     Risiko hoch    -> Keine Richtlinie
+
+## 7. Risikobasierte Ausnahmen: befristet und begründet (Prüfung, Stichtag 2026-11-28)
+svc-scan  gültig, Grund: Altgerät
+tom       abgelaufen seit 88 Tagen
+
+## 8. Fehlersuche Risiko: Symptom zu Prüfschritt
+Benutzer wird ständig zur MFA gezwungen    -> Risikodetail im Protokoll, Adresse, Gerät, Risiko zurücksetzen nach Prüfung
+Richtlinie greift nie                      -> Lizenz, Risikostufen, Bericht-Modus, Benutzerumfang
+Konto zu Unrecht gesperrt                  -> Ursache prüfen, Risiko bestätigen oder verwerfen, Kennwort ändern

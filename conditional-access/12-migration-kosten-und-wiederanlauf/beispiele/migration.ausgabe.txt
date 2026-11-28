@@ -1,0 +1,44 @@
+
+## 1. Ist-Analyse und Migrationspfad: alte Konfigurationen erfassen (erfundener Bestand)
+Pro-Benutzer-MFA aktiviert                        340
+Richtlinie mit Standortausnahme ohne Ablauf         4
+Legacy-Client im Einsatz                           22
+Sicherheitsstandardeinstellungen aktiv              0
+
+## 2. Lizenz- und Kostenbetrachtung: Kosten je Szenario (erfundene Preise und Zahlen)
+Zusatzlizenz für 1200 Benutzer zu 5.00 EUR je Monat: 72000 EUR im Jahr
+Nur für 150 Benutzer mit hohem Risiko: 9000 EUR im Jahr
+Preise sind erfunden; Lizenzen und Preise stehen bei Microsoft (hier nicht geprüft).
+
+## 3. Ablösung alter MFA-Modelle: pro Benutzer aktivierte MFA in Richtlinien überführen (Plan)
+1 Bestand je Benutzer erfassen
+2 Richtlinie „MFA für alle“ im Bericht-Modus
+3 Ergebnis auswerten, Ausnahmen klären
+4 Richtlinie aktivieren
+5 Alte Einzelaktivierung zurücknehmen
+
+## 4. Einführung in Wellen: Gruppen, Termine und Kommunikation (erfundene Planung)
+Welle 0 IT           30 Konten  Tag 0  Ankündigung 10 Tage vorher
+Welle 1 Pilot       120 Konten  Tag 14  Ankündigung 10 Tage vorher
+Welle 2 Standorte   500 Konten  Tag 35  Ankündigung 10 Tage vorher
+Welle 3 Rest        550 Konten  Tag 56  Ankündigung 10 Tage vorher
+Summe: 1200 Konten
+
+## 5. Resilienz: Notfallkonto-Test mit Protokoll (Ablaufmodell, Stichtag 2026-11-28)
+Letzter Test des Notfallkontos vor 192 Tagen -> Test überfällig (Vorgabe: alle 90 Tage)
+
+## 6. Wiederanlauf der Konfiguration: Export prüfen und Wiederherstellungsübung (Modell)
+Export-Prüfsumme 316b5c8c1a2d
+Wiederherstellung geübt: nein -> Übung planen (Test-Tenant)
+
+## 7. Kontinuierliche Verbesserung: Kennzahlen im Zeitverlauf (erfundene Werte)
+Q1 MFA-Abdeckung 78 % ###################
+Q2 MFA-Abdeckung 88 % ######################
+Q3 MFA-Abdeckung 94 % #######################
+Q4 MFA-Abdeckung 96 % ########################
+
+## 8. Abschlussarchitektur und Fahrplan: Zielzustand als Tabelle
+Baseline  MFA, Admins phishingresistent, Legacy blockiert      Q1
+Geräte    Compliance-Pflicht für Verwaltung                    Q2
+Risiko    Risikobasierte Richtlinien                           Q3
+Betrieb   Richtlinien als Code, Review quartalsweise           Q4

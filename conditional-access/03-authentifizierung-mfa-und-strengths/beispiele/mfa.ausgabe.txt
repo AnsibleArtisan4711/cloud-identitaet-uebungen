@@ -1,0 +1,39 @@
+
+## 1. MFA-Grundlage: Anmeldungen ohne und mit MFA (Modell der Anforderung)
+kennwort  -> Anforderung offen
+mfa       -> Zugriff mit Anforderungen erfüllt
+
+## 2. Authentication Strengths: welche Methode erfüllt welche Stärke? (erfundene Zuordnung)
+MFA                ['Authenticator-Push', 'Hardware-Schlüssel', 'SMS', 'Zertifikat']
+Passwortlos        ['Authenticator-Push', 'Hardware-Schlüssel']
+Phishingresistent  ['Hardware-Schlüssel', 'Zertifikat']
+SMS erfüllt Phishingresistent: False
+Welche Methode welcher Stärke angehört, legt Microsoft fest; die Zuordnung hier ist ein Beispiel und nicht geprüft.
+
+## 3. Phishingresistente MFA für Admins: Richtlinie wirkt je nach Methode
+mfa                -> Anforderung offen
+phishingresistent  -> Zugriff mit Anforderungen erfüllt
+
+## 4. Registrierung der Sicherheitsinformationen: Stand der Benutzer (Rechnung)
+Ohne Methode: ['ben', 'dora']
+Nur eine Methode (kein Ersatz bei Verlust): ['cem']
+Registrierungsquote: 50 %
+
+## 5. MFA für Gäste: Annahme der MFA aus dem Heimatverzeichnis (Entscheidungsmodell)
+Partner A  Vereinbarung zur Annahme der MFA: True  -> MFA des Heimatverzeichnisses zählt
+Partner B  Vereinbarung zur Annahme der MFA: False -> MFA bei uns verlangen
+Ob und wie eine Annahme eingerichtet wird, ist eine Einstellung und wurde nicht ausgeführt (Fachwissen).
+
+## 6. Stärkere Methoden je App: Zuordnung von Stärke zur Schutzklasse
+Intranet         Schutzklasse normal     Stärke MFA
+Personalsystem   Schutzklasse hoch       Stärke Passwortlos
+Azure Portal     Schutzklasse sehr hoch  Stärke Phishingresistent
+
+## 7. Benutzererfahrung und Einführung: Aufforderungen pro Tag schätzen (Rechnung, erfundene Zahlen)
+Aufforderungen je Tag ohne Sitzungswiederverwendung: 3600 ; mit: 1200
+Zu viele Aufforderungen erzeugen Ermüdung; Sitzungsdauer (Modul 8) und Gerätezustand (Modul 5) senken sie.
+
+## 8. Fehlersuche MFA: Symptom zu Prüfschritt
+Benutzer kann MFA nicht abschließen  -> Methode registriert, Gerät erreichbar, Zeit, Anmeldeprotokoll (Fehlercode)
+Admin kommt nicht mehr hinein        -> Notfallkonto verwenden, Richtlinie prüfen, Ausnahme nur befristet
+Gast wird in Schleife geschickt      -> Annahmevereinbarung, Richtlinie für Gäste

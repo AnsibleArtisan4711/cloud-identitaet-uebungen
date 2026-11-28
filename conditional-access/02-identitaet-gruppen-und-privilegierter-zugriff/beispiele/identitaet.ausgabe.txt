@@ -1,0 +1,37 @@
+
+## 1. Benutzer- und Gruppen-Scope: einschließen und ausschließen (Ausschluss gewinnt)
+anna   -> Anforderung offen
+bg-1   -> Keine Richtlinie
+ben    -> Keine Richtlinie
+
+## 2. Verzeichnisrollen: Richtlinie für privilegierte Rollen (Rollen als Bedingung, erfundene Rollenliste)
+Admin mit normaler MFA: Anforderung offen
+mit phishingresistenter Methode: Zugriff mit Anforderungen erfüllt
+Welche Rollen als „privilegiert“ gelten, ist eine Entscheidung (Fachwissen); die Liste hier ist ein Beispiel.
+
+## 3. Dynamische Gruppen: Regel gegen Benutzerattribute auswerten (kleines Regelmodell)
+Mitglieder der Gruppe (Abteilung = Vertrieb UND Typ = Mitglied): ['anna']
+Dynamische Gruppen werden zeitverzögert aktualisiert (Fachwissen); eine Richtlinie sieht Änderungen erst danach.
+
+## 4. Gäste und B2B: Gästearten und passende Richtlinie (Zuordnungsmodell)
+Partner-Mitarbeiter    B2B-Gast   MFA im Heimatverzeichnis oder bei uns (je nach Vereinbarung)
+Berater                B2B-Gast   MFA bei uns, Zugriff nur auf zwei Apps
+Interner Mitarbeiter   Mitglied   Standardrichtlinien
+
+## 5. Privileged Identity Management: befristete Rollenzuweisung und Wirkung auf die Richtlinie (Zeitmodell)
+cem Globaler Administrator nicht mehr aktiv (Richtlinie für Rollen greift nicht mehr)
+
+## 6. Ausnahmen sicher betreiben: Ausschlüsse mit Begründung und Ablauf prüfen (Stichtag 2026-11-28)
+CA001  svc-scanner  ok
+CA001  ben          keine Begründung; kein Ablaufdatum
+CA002  tom          Ausnahme abgelaufen
+
+## 7. Workload-Identitäten: Dienstprinzipale und Standortbindung (Prüfliste als Modell)
+app-backup   Standort Firmennetz Zertifikat statt Geheimnis: True  ok
+app-report   Standort beliebig   Zertifikat statt Geheimnis: False PRÜFEN
+Ob und wie Conditional Access auf Workload-Identitäten wirkt, ist Fachwissen und hier nicht nachgebaut; das Modell zeigt nur Prüfgedanken.
+
+## 8. Fehler durch Gruppenänderungen und Tokens: Zeitlinie (Modell)
+09:00 Benutzer wird aus der Gruppe der Ausnahme entfernt
+09:01 Richtlinie gilt im nächsten Anmeldevorgang
+09:30 bestehendes Token noch gültig, bis es erneuert wird

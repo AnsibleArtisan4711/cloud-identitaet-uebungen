@@ -1,0 +1,41 @@
+
+## 1. Anmeldeprotokoll lesen: Fehler nach Richtlinie zählen (erfundene Zeilen, gruppiert wie in einer Abfrage)
+Fehler je Richtlinie: {'CA070': 2, 'CA012': 1, 'CA061': 1}
+Betroffene Benutzer: ['ben', 'cem', 'tom']
+Die Fehlernummern im Beispiel sind erfunden und nicht gegen die Microsoft-Fehlerliste geprüft.
+
+## 2. Bericht-Modus auswerten: wer wäre blockiert worden, wenn die Richtlinie an wäre? (Modell)
+anna  keine Auswirkung
+ben   ['CA100-Compliant-Pflicht würde compliant verlangen']
+cem   ['CA100-Compliant-Pflicht würde compliant verlangen']
+
+## 3. What-If: Anmeldung durchspielen und wirksame Richtlinien anzeigen (Modell)
+Treffende Richtlinien: ['CA001-MFA', 'CA070-Block-Legacy']
+Ergebnis: ('Blockiert', ['CA070-Block-Legacy: Block'])
+Das Werkzeug „What If“ im Portal rechnet ähnlich, mit echten Richtlinien; hier ist nur das Prinzip nachgebaut.
+
+## 4. Auswertung wie in einer Übersicht: Erfolg und Fehler je App und Anteil (Rechnung)
+Teams          Erfolg 2 Fehler 1 Fehleranteil 33 %
+Exchange       Erfolg 0 Fehler 2 Fehleranteil 100 %
+Azure Portal   Erfolg 1 Fehler 1 Fehleranteil 50 %
+SharePoint     Erfolg 1 Fehler 0 Fehleranteil 0 %
+
+## 5. Änderungsverfolgung: zwei Stände der Richtlinien vergleichen (Diff, erfundene Daten)
+CA001: ausschluss ['bg-1', 'bg-2'] -> ['bg-1', 'bg-2', 'tom']
+CA070: zustand bericht -> an
+Änderungen an Richtlinien stehen im Überwachungsprotokoll mit Benutzer und Zeitpunkt (Fachwissen); der Diff zeigt, was sich inhaltlich änderte.
+
+## 6. KQL-Grundlagen als Modell: where, summarize, order (dieselbe Logik in Python)
+8.8.8.8        3 Fehler
+192.0.2.9      1 Fehler
+Entsprechung (Fachwissen, nicht ausgeführt): Tabelle | where Ergebnis == "Fehler" | summarize count() by IP | order by count desc
+
+## 7. Helpdesk-Fälle: Symptom zu Prüfschritt und Eskalation
+Benutzer blockiert     -> Anmeldeprotokoll: Richtlinie und Fehlercode  -> Richtlinienverantwortlicher
+MFA schlägt fehl       -> Methode, Registrierung                       -> Identitätsteam
+Nur eine App betroffen -> App-ID, Richtlinie für diese App             -> App-Verantwortlicher
+
+## 8. Betriebskennzahlen: Abdeckung, Ausnahmen, Fehlerquote (Rechnung)
+Abdeckung MFA: 96 % (1150 von 1200 Konten)
+Ausnahmen mit Ablauf: 6 von 9 = 67 %
+Fehlerquote Anmeldungen laut Beispielprotokoll: 50 %
