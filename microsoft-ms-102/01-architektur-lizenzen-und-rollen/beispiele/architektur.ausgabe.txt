@@ -1,0 +1,55 @@
+
+## 1. Aufgabenlandkarte eines Microsoft-365-Administrators (eigene Zuordnung, ohne Prüfungsgewichte)
+Identität und Zugriff              Modul 2, 3
+Dienste (Mail, Dateien, Teams)     Modul 5, 6, 7
+Geräte und Apps                    Modul 4, 8
+Sicherheit                         Modul 9
+Compliance                         Modul 10
+Betrieb und Automatisierung        Modul 11, 12
+Die Landkarte ist eine eigene Ordnung; offizielle Prüfungsbereiche und Gewichte wurden nicht gelesen.
+
+## 2. Tenant-Grundlagen: ein Verzeichnis, viele Dienste (Modell eines Tenants, erfundene Daten)
+Tenant lab.example in Region Europa mit 1200 Benutzern
+Dienste: Entra ID, Exchange Online, SharePoint Online, Teams
+Datenstandort und Dienstumfang eines echten Tenants hängen vom Vertrag ab (Fachwissen, nicht geprüft).
+
+## 3. Lizenzen und Servicepläne: Pläne vergleichen, Servicepläne gezielt abschalten (erfundene Pläne)
+Basis       3 Servicepläne
+Standard    4 Servicepläne
+Sicherheit  6 Servicepläne
+Standard ohne Teams: ['Exchange', 'Office-Apps', 'SharePoint']
+Zusatz von Sicherheit gegenüber Standard: ['Defender', 'Purview']
+Die echten Lizenzpläne und ihre Servicepläne wurden nicht geprüft; hier sind sie erfunden.
+
+## 4. Admin-Center unterscheiden: Aufgabe zu Portal (Zuordnung, Fachwissen)
+Benutzer und Lizenzen          -> Microsoft-365-Admin-Center
+Anmeldeschutz                  -> Entra-Admin-Center
+Postfächer und Mailflow        -> Exchange-Admin-Center
+Richtlinien für Besprechungen  -> Teams-Admin-Center
+Aufbewahrung und DLP           -> Purview-Portal
+
+## 5. Rollen und minimale Rechte: Aufgabe zu kleinster passender Rolle (Zuordnung, erfundene Rangfolge)
+Kennwort zurücksetzen    -> Helpdesk
+Benutzer anlegen         -> Benutzerverwaltung
+Postfachregel ändern     -> Exchange-Verwaltung
+Rollen vergeben          -> Globaler Administrator
+Globale Administratoren (Anzahl) im Beispiel: 2 -> wenige und überwacht
+Welche echte Rolle welche Aufgabe erlaubt, steht in der Microsoft-Dokumentation und wurde nicht geprüft.
+
+## 6. Cloud-only, Hybrid und Koexistenz: Entscheidung nach Merkmalen (Regelmodell)
+Neugründung                      -> Cloud-only
+Konzern mit lokalem AD           -> Hybrid Identity
+Migration von lokalem Exchange   -> Hybrid mit Koexistenz
+
+## 7. Domänen und DNS: Pflichteinträge je Domäne prüfen (erfundene Zonendatei)
+MX vorhanden: True
+SPF vorhanden: True
+Verifizierung vorhanden: True
+Fehlt: autodiscover (CNAME)
+Welche Einträge ein echter Tenant verlangt, nennt das Admin-Center; die Namen im Beispiel sind erfunden.
+
+## 8. Governance-Baseline: Benennungsmuster prüfen (Regelprüfung)
+GRP-Vertrieb-Team        ok
+grp vertrieb             entspricht nicht dem Schema
+GRP-IT-Projekt-Alpha     ok
+test                     entspricht nicht dem Schema

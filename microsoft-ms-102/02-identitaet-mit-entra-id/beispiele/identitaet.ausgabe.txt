@@ -1,0 +1,47 @@
+
+## 1. Benutzer- und Gruppenverwaltung: Massenimport aus CSV prüfen, bevor er läuft (erfundene Daten)
+anna@lab.example     ok
+ben@lab.example      Abteilung leer
+cem@fremd.example    Domäne nicht im Tenant
+anna@lab.example     doppelt
+Importierbar: 1 von 4
+
+## 2. Rollen und befristete Rollen (PIM-Gedanke): wer ist gerade privilegiert? (Zeitmodell, Stichtag 2026-11-28)
+anna  Benutzerverwaltung       dauerhaft
+ben   Globaler Administrator   aktiv bis 2026-11-30
+cem   Globaler Administrator   abgelaufen
+Funktionsumfang und Lizenzbedarf von Privileged Identity Management wurden nicht geprüft.
+
+## 3. Authentifizierungsmethoden der Synchronisation vergleichen: Kennwort-Hash, Durchleitung, Verbund (Entscheidungstabelle)
+Kennwort-Hash-Sync   Hash wird synchronisiert   Cloud prüft            unabhängig vom lokalen AD bei Ausfall
+Durchleitung         kein Hash in der Cloud     lokaler Agent prüft    lokaler Agent nötig
+Verbund              lokaler Verbundserver      lokal prüft            größter Betriebsaufwand
+Die Einordnung ist Fachwissen und nicht gegen die aktuelle Dokumentation geprüft.
+
+## 4. Kennwort-Zurücksetzen durch den Benutzer: Voraussetzungen prüfen (Checkliste, Modell)
+anna  registrierte Methoden 2 -> Selbstbedienung möglich
+ben   registrierte Methoden 1 -> nicht möglich (zwei Methoden verlangt im Beispiel)
+cem   registrierte Methoden 0 -> nicht möglich (zwei Methoden verlangt im Beispiel)
+Wie viele Methoden ein echter Tenant verlangt, ist eine Einstellung (hier nur als Beispiel angenommen).
+
+## 5. MFA-Registrierungskampagne: Zeitplan und Quote (Rechnung, erfundene Zahlen)
+Tag  0:  120 von 1200 registriert (10 %)
+Tag  7:  480 von 1200 registriert (40 %)
+Tag 14:  900 von 1200 registriert (75 %)
+Tag 21: 1100 von 1200 registriert (92 %)
+Tag 28: 1150 von 1200 registriert (96 %)
+
+## 6. Risiko-Meldungen sortieren (Identity Protection als Modell, erfundene Meldungen)
+anna  hoch     offen seit  2 Tagen
+cem   mittel   offen seit  5 Tagen
+ben   niedrig  offen seit 30 Tagen
+
+## 7. Joiner, Mover, Leaver: Aufgaben je Ereignis (Ablauftabelle)
+Eintritt  Konto anlegen -> Lizenz zuweisen -> Gruppen nach Abteilung
+Wechsel   Gruppen anpassen -> Rollen prüfen
+Austritt  Anmeldung sperren -> Sitzungen widerrufen -> Postfach sichern -> Lizenz entziehen
+
+## 8. Synchronisationsfehler einordnen: Fehlerbild zu Ursache (Protokollzeilen erfunden)
+2026-11-28 08:00 objekt anna Attribut doppelt (proxyAddresses) -> Duplikat bereinigen
+2026-11-28 08:05 objekt ben UPN-Suffix nicht im Tenant       -> Domäne hinzufügen oder UPN ändern
+2026-11-28 08:10 objekt cem OK                               -> keine

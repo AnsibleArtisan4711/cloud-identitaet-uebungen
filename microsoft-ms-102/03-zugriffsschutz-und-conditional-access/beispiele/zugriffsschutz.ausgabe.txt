@@ -1,0 +1,39 @@
+
+## 1. Architektur: Signale, Bedingungen und Controls in einer Richtlinie (Lernmodell)
+MFA erbracht False -> Anforderung offen
+MFA erbracht True  -> Zugriff mit Anforderungen erfüllt
+
+## 2. MFA-Strategie: risikobasiert statt immer (Rechnung der Aufforderungen, erfundene Zahlen)
+Immer MFA: 24000 Aufforderungen im Monat
+Nur bei Risiko oder außerhalb des Firmennetzes (15 %): 3600
+Eine Aufforderung bei jeder Anmeldung ist der Grenzfall; echte Häufigkeiten hängen von Sitzungsdauer und Richtlinien ab.
+
+## 3. Sicherheitsstandardeinstellungen gegen Richtlinien: Wahl nach Merkmalen (Regelmodell)
+Kleiner Tenant ohne Lizenz für Richtlinien   -> Sicherheitsstandardeinstellungen
+Tenant mit Lizenz und Sonderregeln           -> Richtlinien
+Beides gleichzeitig ist nicht vorgesehen (Fachwissen, nicht geprüft).
+
+## 4. Benannte Orte und Gerätestatus: Zuordnung und Auswirkung (Modell)
+203.0.113.50   konform False -> Keine Richtlinie
+8.8.8.8        konform False -> Anforderung offen
+8.8.8.8        konform True  -> Zugriff mit Anforderungen erfüllt
+
+## 5. Notfallkonten: Ausnahme in jeder Richtlinie prüfen (Prüfung, erfundene Richtlinien)
+CA001  fehlt: nichts
+CA020  fehlt: ['bg-2']
+CA030  fehlt: ['bg-1', 'bg-2']
+
+## 6. Sitzungssteuerung: Anmeldehäufigkeit (Rechnung)
+Intervall  1 Tage -> 365 Aufforderungen je Benutzer und Jahr
+Intervall  7 Tage ->  52 Aufforderungen je Benutzer und Jahr
+Intervall 30 Tage ->  12 Aufforderungen je Benutzer und Jahr
+Intervall 90 Tage ->   4 Aufforderungen je Benutzer und Jahr
+
+## 7. Richtlinientest: Bericht-Modus gegen Durchsetzung (Modell)
+bericht  -> ('Keine Richtlinie', ['CA050-Block-Legacy würde blockieren'])
+an       -> ('Blockiert', ['CA050-Block-Legacy: Block'])
+
+## 8. Fehlersuche: blockierte Anmeldung im Protokoll nachvollziehen (erfundene Zeilen)
+ben   Exchange  IMAP     Richtlinie CA050-Block-Legacy   -> blockiert
+anna  Teams     Browser  Richtlinie CA001-Alle-MFA       -> MFA verlangt
+Ursache und Abhilfe: Richtlinie und Clientart im Protokoll lesen; Abhilfe laut Richtlinie, nicht durch Ausschluss auf Verdacht.

@@ -1,0 +1,44 @@
+
+## 1. Überblick über Compliance-Lösungen: Anforderung zu Lösung (Zuordnung, Fachwissen)
+Dokumente klassifizieren           -> Vertraulichkeitsbezeichnungen
+Datenabfluss verhindern            -> Richtlinien gegen Datenverlust
+Daten aufbewahren oder löschen     -> Aufbewahrungsbezeichnungen und -richtlinien
+Daten für Untersuchungen sichern   -> eDiscovery
+
+## 2. Vertraulichkeitsbezeichnungen: Wirkung nach Stufe (Tabelle, erfundene Stufen)
+Öffentlich           Kennzeichnung False Verschlüsselung False
+Intern               Kennzeichnung False Verschlüsselung False
+Vertraulich          Kennzeichnung True  Verschlüsselung False
+Streng vertraulich   Kennzeichnung True  Verschlüsselung True 
+
+## 3. Datenverlust verhindern: Muster in erfundenen Texten erkennen (echte reguläre Ausdrücke)
+Bitte überweisen an DE00 0000 0000 0000 0000   ['IBAN-ähnlich', 'Kartennummer-ähnlich']
+Karte 0000 0000 0000 0000                      ['Kartennummer-ähnlich']
+Ohne Daten                                     kein Treffer
+Die Muster und Werte sind erfunden (Nullen); echte Prüfungen nutzen weitere Regeln, Prüfsummen und Kontext.
+
+## 4. Aufbewahrung: Frist und Löschzeitpunkt berechnen (Stichtag 2026-11-28)
+Rechnung  Ende 2029-12-31 -> aufbewahren
+Chat      Ende 2027-01-01 -> aufbewahren
+Gesetzliche Fristen sind nicht geprüft; die Jahre sind Annahmen.
+
+## 5. eDiscovery: Ablauf eines Falls (Reihenfolge)
+1 Fall anlegen und berechtigen
+2 Sperre (Hold) für die Quellen setzen
+3 Suche definieren und prüfen
+4 Ergebnisse prüfen
+5 Export mit Protokoll
+
+## 6. Überwachungsprotokoll: Aktivitäten filtern (erfundene Einträge)
+[('08:05', 'ben', 'Freigabe extern erstellt'), ('08:06', 'ben', 'Datei geladen')]
+
+## 7. Risiken durch Insider: Datenschutzgrenzen (Prüfliste)
+Betriebsrat und Datenschutz einbezogen     FEHLT
+Zweck und Umfang dokumentiert              ja
+Zugriff auf Ergebnisse minimal             ja
+Rechtliche Anforderungen (Mitbestimmung, Datenschutz) sind nicht geprüft; hier gilt ein Hinweis, keine Rechtsauskunft.
+
+## 8. Governance: Ausnahmen mit Nachweis und Ablauf (Register, Stichtag 2026-11-28)
+A-1  Vertrieb  ok
+A-2  Personal  abgelaufen
+A-3  IT        kein Nachweis

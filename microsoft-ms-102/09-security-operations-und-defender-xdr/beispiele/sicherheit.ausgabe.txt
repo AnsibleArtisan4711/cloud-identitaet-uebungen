@@ -1,0 +1,40 @@
+
+## 1. Sicherheitsbewertung: Maßnahmen nach Nutzen und Aufwand ordnen (Rechnung, erfundene Zahlen)
+MFA für Administratoren      Nutzen 9 Aufwand 2 Verhältnis 4.5
+Postfachüberwachung          Nutzen 3 Aufwand 1 Verhältnis 3.0
+Legacy-Protokolle sperren    Nutzen 7 Aufwand 3 Verhältnis 2.3
+Alle Geräte verschlüsseln    Nutzen 8 Aufwand 8 Verhältnis 1.0
+Die Bewertung des echten Dienstes und seine Punkte wurden nicht geprüft.
+
+## 2. Linkprüfung: Adressen gegen Muster und Liste prüfen (echte Zeichenprüfung, erfundene Adressen)
+https://lab.example/plan                         unauffällig
+https://lab-example.login.fremd.example/anmelden ähnlicher Name, fremder Host
+http://203.0.113.9/rechnung                      reine IP-Adresse; unverschlüsselt
+
+## 3. Endpunktschutz: Geräte nach Anbindung und Status (Zahlen erfunden)
+angebunden und gesund     880 (88.0 %)
+angebunden mit Warnung     60 (6.0 %)
+nicht angebunden           60 (6.0 %)
+
+## 4. Identitätsangriffe erkennen: viele Fehlversuche, dann Erfolg (Regel auf erfundenem Protokoll)
+anna  ALARM: Erfolg nach 8 Fehlversuchen
+ben   unauffällig
+
+## 5. Cloud-Apps und Schatten-IT: Inventar bewerten (erfundene Apps)
+Dateitausch-X   140 Nutzer Risiko hoch     -> prüfen oder sperren
+Notiz-Y          12 Nutzer Risiko niedrig  -> beobachten
+KI-Z            300 Nutzer Risiko mittel   -> beobachten
+
+## 6. Vorfälle: Meldungen zu einem Vorfall zusammenfassen (Korrelation nach Benutzer und Zeit, erfundene Meldungen)
+Vorfall anna  3 Meldungen, Priorität hoch
+Vorfall ben   1 Meldungen, Priorität normal
+
+## 7. Abfragen: Gruppieren und Zählen wie in einer Abfragesprache (dieselbe Logik in Python)
+Anmeldung      2
+Dateizugriff   2
+Entsprechung (Fachwissen, nicht ausgeführt): Tabelle | summarize count() by Aktion | order by count_ desc
+
+## 8. Härtungspläne: Standardmaßnahmen je Bereich (Checkliste)
+Administratoren  getrennte Konten, phishingresistente MFA
+Mail             Linkprüfung, Anhangsprüfung
+Geräte           Verschlüsselung, Baseline

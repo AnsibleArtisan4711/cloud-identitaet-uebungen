@@ -1,0 +1,40 @@
+
+## 1. Verwaltungsarten: Gerät verwalten oder nur Apps schützen? (Regelmodell)
+Firmenlaptop    -> Geräteverwaltung (MDM)
+Privates Handy  -> App-Schutz (MAM)
+
+## 2. Enrollment: Verfahren nach Szenario (Entscheidungstabelle)
+Neues Firmengerät direkt vom Händler             -> automatische Bereitstellung
+Vorhandenes Gerät, Benutzer meldet selbst an     -> Selbstanmeldung über das Firmenportal
+Viele Geräte gleichzeitig in der Zentrale        -> Massenanmeldung
+Die genauen Verfahren und Voraussetzungen wurden nicht geprüft.
+
+## 3. Compliance-Richtlinie: Gerätezustand gegen Regeln (erfundene Geräte)
+pc-01   konform
+pc-02   NICHT KONFORM: Betriebssystem zu alt
+mac-03  NICHT KONFORM: nicht verschlüsselt
+
+## 4. Konfigurationsprofile: Einstellung je Gruppe, Konflikte erkennen (Modell)
+Bildschirmsperre  KONFLIKT [('Profil A', 5), ('Profil B', 15)]
+USB-Sperre        [('Profil B', 'an')]
+
+## 5. Sicherheitsbaselines: Abweichung von der Vorlage (Prüfung, erfundene Einstellungen)
+Firewall                   ok
+Autoplay                   Abweichung: Vorlage aus, Gerät an
+Anmeldung ohne Kennwort    ok
+
+## 6. Windows-Updates: Ringe mit Zeitplan (Rechnung)
+Pilot    50 Geräte Start nach  0 Tagen
+Breit   800 Geräte Start nach  7 Tagen
+Rest    350 Geräte Start nach 14 Tagen
+Summe: 1200
+
+## 7. App-Schutz auf mobilen Geräten: Prüfliste
+Kopieren in private Apps verhindern      gesetzt
+PIN verlangen                            gesetzt
+Firmendaten bei Verlust löschen          FEHLT
+
+## 8. Fehlersuche Geräte: Symptom zu Prüfschritt
+Gerät meldet sich nicht        -> letzte Synchronisation, Netzwerk, Registrierung
+Compliance schwankt            -> Zeitpunkt der Prüfung, Regel, Neustart
+Profil wird nicht angewendet   -> Zuweisung, Filter, Konflikte, Gerätestatus

@@ -1,0 +1,36 @@
+
+## 1. Dienstzustand und Mitteilungen: Auswirkung bewerten (erfundene Meldungen)
+Mail verzögert         Störung   betrifft uns: ja   -> Vorfall anlegen
+Neue Teams-Funktion    Änderung  betrifft uns: nein -> Änderung planen
+Anmeldung langsam      Störung   betrifft uns: nein -> beobachten
+
+## 2. Nutzungsberichte: Aktivität und Annahme (Rechnung, erfundene Zahlen)
+Mail      aktiv 1100 von 1200 (92 %)
+Teams     aktiv  900 von 1200 (75 %)
+OneDrive  aktiv  600 von 1200 (50 %)
+
+## 3. Überwachungsprotokoll: Administratoraktionen nachvollziehen (erfundene Einträge)
+('08:00', 'admin1', 'Postfachregel gesetzt', 'ben')
+('08:10', 'admin2', 'Rolle zugewiesen', 'cem')
+('08:12', 'admin2', 'Rolle zugewiesen', 'cem')
+Doppelt ausgeführt: ('admin2', 'Rolle zugewiesen', 'cem') x2
+
+## 4. Anmeldeprotokoll: Fehlercodes systematisch lesen (erfundene Zeilen)
+50126 x2 -> Kennwort falsch (Beispielzuordnung)
+53003 x1 -> durch Richtlinie blockiert (Beispielzuordnung)
+Die Codes und ihre Bedeutung sind im Beispiel erfunden oder nicht geprüft; die Bedeutung echter Codes steht in der Dokumentation.
+
+## 5. Nachrichtenverfolgung: Zustellstatus auswerten (erfundene Datei)
+{'zugestellt': 1, 'verzögert': 1, 'fehlgeschlagen': 1}
+
+## 6. Besprechungs- und Anrufqualität: Anteil schlechter Gespräche (erfundene Zahlen)
+Büro        1000 Gespräche,  20 schlecht (2.0 %)
+Heimarbeit   400 Gespräche,  60 schlecht (15.0 %)
+
+## 7. Dateisynchronisation und Freigaben: Fehlerbilder (Zuordnung)
+Datei lässt sich nicht synchronisieren -> Name, Pfadlänge, Sperre durch Programm, Speicher
+Kein Zugriff nach Freigabe             -> Rechte der Bibliothek, eindeutige Berechtigung, Gastzugang
+Link funktioniert extern nicht         -> Freigabeebene der Website, Richtlinie, Linkart
+
+## 8. Betriebshandbuch: Vorlage für einen Standardablauf prüfen (Pflichtfelder)
+Fehlend: ['pruefung']

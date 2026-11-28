@@ -1,0 +1,43 @@
+
+## 1. Struktur: Websites, Hubs und Bibliotheken als Baum (Modell)
+Hub Vertrieb
+   Site Vertrieb Nord -> Angebote, Verträge
+   Site Vertrieb Süd -> Angebote
+Hub Personal
+   Site Personal -> Bewerbungen
+
+## 2. OneDrive: Speicher je Benutzer und Grenzen (Rechnung, erfundene Werte)
+anna   180 GB von 1024 GB ( 18 %) 
+ben    940 GB von 1024 GB ( 92 %) 
+cem   1100 GB von 1024 GB (107 %) -> Grenze überschritten
+Die echten Grenzen hängen von Plan und Einstellung ab (nicht geprüft).
+
+## 3. Berechtigungen: wirksame Rechte aus Gruppe, direkter Freigabe und Vererbung (Modell)
+anna  Site: Besitzer  Bibliothek Verträge: Besitzer (bleibt)
+ben   Site: Mitglied  Bibliothek Verträge: Mitglied
+cem   Site: Mitglied  Bibliothek Verträge: kein Zugriff (eindeutige Rechte)
+
+## 4. Externe Freigabe: Ebene gegen Anfrage prüfen (Regelmodell)
+Personal   soll nur intern         ist neue Gäste         zu offen
+Vertrieb   soll neue Gäste         ist neue Gäste         ok
+Marketing  soll bestehende Gäste   ist jeder mit Link     zu offen
+
+## 5. Informationsarchitektur: Metadaten statt tiefer Ordner (Vergleich)
+Filter Typ=Angebot UND Jahr=2026: [('Angebot', 'Nord', 2026), ('Angebot', 'Süd', 2026)]
+
+## 6. Synchronisation: Dateinamen und Pfade prüfen, die den Abgleich stören (erfundene Dateien)
+Plan 2026.xlsx           ok
+Angebot: Nord.docx       Sonderzeichen
+aaaaaaaaaaaaaaaaaaaaaaaa Name sehr lang
+Bericht*.txt             Sonderzeichen
+Echte Zeichen- und Längenregeln stehen in der Dokumentation (nicht geprüft).
+
+## 7. Lebenszyklus von Websites: Inaktivität, Klassifizierung, Archiv (Stichtag 2026-11-28)
+Projekt Alpha  letzte Aktivität vor  27 Tagen, Klasse intern  -> aktiv
+Projekt Beta   letzte Aktivität vor 453 Tagen, Klasse intern  -> archivieren prüfen
+Altlast        letzte Aktivität vor 941 Tagen, Klasse FEHLT   -> archivieren prüfen
+
+## 8. Berichte: Nutzung und Freigaben auswerten (erfundene Zahlen)
+{'Websites': 240, 'ohne Besitzer': 18, 'mit externer Freigabe': 35}
+Anteil ohne Besitzer: 7.5 %
+Anteil mit externer Freigabe: 14.6 %

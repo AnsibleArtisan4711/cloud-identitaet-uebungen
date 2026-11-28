@@ -1,0 +1,39 @@
+
+## 1. Apps-Architektur: Desktop-, Web- und mobile Apps (Zuordnung, Fachwissen)
+Desktop-Apps   volle Funktion, lokale Installation, Updates nötig
+Web-Apps       ohne Installation, Funktionsumfang kleiner
+Mobile Apps    Schutz über App-Richtlinien, begrenzter Umfang
+
+## 2. Konfigurationsdatei für die Bereitstellung erzeugen und prüfen (echte XML-Datei, nicht ausgeführt)
+Kanal: MonthlyEnterprise | Sprache: de-de | ausgeschlossen: ['Publisher']
+Die Namen der Elemente und Werte folgen dem Fachwissen und wurden nicht gegen das echte Werkzeug oder dessen Schema geprüft.
+
+## 3. Update-Kanäle: Rhythmus gegen Stabilität (Rechnung, erfundene Werte)
+Aktuell                Funktionsupdates etwa alle  30 Tage
+Monatlich Enterprise   Funktionsupdates etwa alle  30 Tage
+Halbjährlich           Funktionsupdates etwa alle 180 Tage
+Pilotring zuerst, dann breiter Ring (Fachwissen).
+
+## 4. Zentrale Office-Richtlinien: Einstellung gegen Sicherheit abgleichen (Prüfung)
+Makros aus dem Internet blockieren       gesetzt
+Add-ins nur genehmigte                   FEHLT
+Automatische Updates                     gesetzt
+
+## 5. Add-ins und Makros: Inventar bewerten (erfundene Add-ins)
+Berichts-Add-in    signiert True  Herkunft Hersteller -> zulassen
+Altes Makro-Tool   signiert False Herkunft unbekannt  -> prüfen
+CRM-Add-in         signiert True  Herkunft Hersteller -> zulassen
+
+## 6. App-Zuweisung per Verwaltung: Installationsstatus je Gerät (erfundene Zahlen)
+installiert      940 (94.0 %)
+ausstehend        40 (4.0 %)
+fehlgeschlagen    20 (2.0 %)
+
+## 7. Aktivierung auf gemeinsam genutzten Geräten: Szenario zu Verfahren (Regelmodell)
+Persönlicher Laptop                        -> normale Benutzeraktivierung
+Virtueller Desktop mit vielen Benutzern    -> Aktivierung für gemeinsam genutzte Geräte
+
+## 8. Client-Fehlersuche: Fehlerbild zu Prüfschritt
+Installation bricht ab         -> Installationsprotokoll, Platz, Proxy, Konfigurationsdatei
+App meldet nicht lizenziert    -> Lizenz des Benutzers, Aktivierungsstatus, Anzahl Geräte
+Update schlägt fehl            -> Kanal, Netzwerkzugang zum Updatedienst, Neustart ausstehend

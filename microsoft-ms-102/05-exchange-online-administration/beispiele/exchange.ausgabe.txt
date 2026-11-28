@@ -1,0 +1,47 @@
+
+## 1. Empfängerverwaltung: Empfängerarten und Adressen prüfen (erfundene Empfänger)
+anna@lab.example         KONFLIKT: Adresse doppelt vergeben ['Postfach', 'Alias']
+vertrieb@lab.example     ['Gruppe']
+partner@fremd.example    ['Kontakt']
+
+## 2. Postfachtypen: Benutzer, freigegeben, Raum, Gerät (Zuordnung nach Merkmalen)
+Vertriebs-Sammelpostfach   -> Freigegebenes Postfach
+Besprechungsraum A         -> Raumpostfach
+Anna Muster                -> Benutzerpostfach
+Ein freigegebenes Postfach braucht im Beispiel keine eigene Lizenz; Größen- und Lizenzgrenzen sind Fachwissen und nicht geprüft.
+
+## 3. Mailfluss: Transportregel auf Nachrichten anwenden (kleines Regelmodell)
+ben@lab.example        Plan                 -> keine Regel
+x@fremd.example        Angebot              -> ['Hinweis anfügen']
+x@fremd.example        VERTRAULICH Preise   -> ['Hinweis anfügen', 'blockieren']
+Die Reihenfolge und Wirkung echter Transportregeln wurde nicht geprüft.
+
+## 4. Spam- und Schadsoftware-Schutz: Entscheidung nach Bewertung (Modell mit erfundenen Schwellen)
+Bewertung 1 -> zustellen
+Bewertung 5 -> Junk-Ordner
+Bewertung 7 -> Quarantäne
+Bewertung 9 -> ablehnen
+
+## 5. Rollen und Rollengruppen: Delegation mit minimalen Rechten (Prüfung)
+Helpdesk      ['Postfach lesen']     ok
+Compliance    ['Suchen', 'Exportieren'] ok
+Organisation  ['Alles']              prüfen: sehr weit
+
+## 6. Archivierung und Aufbewahrung: Größe und Zeit (Rechnung, erfundene Zahlen)
+Postfach 50 GB, Archiv 100 GB; Zuwachs 2.5 GB/Jahr -> Postfach voll nach 20 Jahren
+Aufbewahrung 7 Jahre bei 20 MB Nachrichtenzuwachs je Tag: 49.9 GB
+Echte Größengrenzen und Aufbewahrungsfunktionen wurden nicht geprüft.
+
+## 7. Migration: Verfahren nach Größe und Koexistenz wählen (Regelmodell)
+Kleine Firma         40 Postfächer -> Cutover
+Mittlere Firma      800 Postfächer -> Staged oder Hybrid
+Konzern           15000 Postfächer -> Hybrid
+Die Grenzen im Modell sind erfunden; die echten Obergrenzen nennt die Dokumentation (nicht geprüft).
+
+## 8. Fehlersuche: Nachrichtenverfolgung und Kopfzeilen auswerten (echte Analyse der Kopfzeilen mit dem Modul email)
+Absender: partner@fremd.example | Betreff: Angebot
+Weg (von oben nach unten ist rückwärts):
+  from mx.fremd.example (203.0.113.9) by mail.lab.example; Sat, 28 Nov 2
+  from relay.fremd.example (198.51.100.4) by mx.fremd.example; Sat, 28 N
+Prüfergebnis: lab.example; spf=fail; dkim=none
+Befund: SPF fehlgeschlagen und keine DKIM-Signatur -> Nachricht verdächtig; Ursache beim Absender oder beim Weiterleiten.

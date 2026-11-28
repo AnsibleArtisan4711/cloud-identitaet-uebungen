@@ -1,0 +1,43 @@
+
+## 1. Teams-Architektur: Team, Kanal, Gruppe und Dateien (Zuordnung)
+Team            -> Microsoft-365-Gruppe als Grundlage
+Standardkanal   -> Ordner in der Dateiablage der Team-Website
+Chat            -> Nachrichten im Postfach der Beteiligten
+Privater Kanal  -> eigene Berechtigungen, eigene Website
+Die Zuordnung ist Fachwissen und nicht gegen die aktuelle Dokumentation geprüft.
+
+## 2. Richtlinien: Zuweisung an Benutzer und Vorrang (Modell: direkte Zuweisung vor Gruppe vor Standard)
+anna  -> Besprechung-Streng
+ben   -> Besprechung-Vertrieb
+cem   -> Global (Standard)
+Vorrang und Zuweisungsarten echter Richtlinien wurden nicht geprüft; im Beispiel ist es eine Annahme.
+
+## 3. Besprechungsrichtlinien: Lobby, Aufzeichnung und Freigabe (Prüfung gegen Soll)
+lobby          soll extern   ist alle     ABWEICHUNG
+aufzeichnung   soll False    ist False    ok
+transkription  soll True     ist True     ok
+
+## 4. Nachrichtenrichtlinien: Wirkung auf Chat und externe Kommunikation (Tabelle)
+Standard      Chat True  Externe True 
+Praktikanten  Chat True  Externe False
+Kiosk         Chat False Externe False
+
+## 5. Gäste und externer Zugriff: Unterschied (Modell)
+Gastzugriff                 Person wird Gast im Verzeichnis, sieht Teams und Dateien
+Externer Zugriff (Verbund)  Chat und Besprechung mit einer anderen Organisation, ohne Konto im eigenen Verzeichnis
+
+## 6. Apps: Berechtigungs- und Setup-Richtlinien (Entscheidungsmodell)
+Kalender-Plugin        Herkunft Hersteller geprüft True  -> zulassen
+Unbekannte App         Herkunft unbekannt  geprüft False -> sperren, bis geprüft
+Eigene Abteilungs-App  Herkunft intern     geprüft True  -> zulassen
+
+## 7. Telefonie: Anschlussarten gegen Anforderungen (Auswahlmodell)
+Kleine Außenstelle ohne eigene Telefonanlage     -> Anschluss vom Anbieter
+Bestehende Telefonanlage soll bleiben            -> Anbindung eigener Anlage
+Anbieter bietet Anbindung direkt an              -> Anbindung über den Anbieter
+Die Namen der Anschlussarten (Calling Plan, Direct Routing, Operator Connect) und ihre Voraussetzungen sind Fachwissen und nicht geprüft.
+
+## 8. Gesprächsqualität: Messwerte bewerten (erfundene Messungen und Schwellen)
+Büro        Verzögerung  20 ms, Jitter  5 ms, Verlust 1 % -> gut
+Heimarbeit  Verzögerung  90 ms, Jitter 35 ms, Verlust 4 % -> prüfen
+Die Schwellen sind Beispielwerte, nicht die Herstellerangaben.

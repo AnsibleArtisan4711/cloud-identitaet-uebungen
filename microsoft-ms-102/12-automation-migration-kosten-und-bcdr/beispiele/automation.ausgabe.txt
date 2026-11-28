@@ -1,0 +1,39 @@
+
+## 1. Skripte für Microsoft 365: Module und Zugang (Konzept, nicht ausgeführt)
+Exchange Online  eigenes Modul, Anmeldung mit Administratorkonto oder Zertifikat
+Teams            eigenes Modul
+Graph            Modul oder direkte Abfragen über die Schnittstelle
+PowerShell war nicht installiert; die Namen der Module und Befehle sind Fachwissen und nicht geprüft.
+
+## 2. Graph-Grundlagen: Antwort einer Abfrage als JSON lesen (erfundene Antwort)
+Anna Muster    aktiv: True
+Ben Beispiel   aktiv: False
+Berechtigungen für Abfragen: so wenige wie möglich (Fachwissen). Die Struktur der echten Antworten wurde nicht geprüft.
+
+## 3. Muster für wiederholbare Aufgaben: Skript mit Probelauf und Protokoll (echtes Protokoll im Modell)
+2026-11-28 anna Lizenz geprüft: ok
+2026-11-28 ben übersprungen: Konto gesperrt
+2026-11-28 cem Lizenz geprüft: ok
+Probelauf: es wurde nichts geändert, nur protokolliert.
+
+## 4. Konfiguration als Datei: Soll gegen Ist vergleichen (Modell)
+MFA            soll an                 ist an                 ok
+Gastfreigabe   soll bestehende Gäste   ist jeder              ABWEICHUNG
+Aufbewahrung   soll 7 Jahre            ist 7 Jahre            ok
+
+## 5. Migrationsplanung: Reihenfolge nach Abhängigkeiten (echte Sortierung)
+['Identität', 'Mail', 'Dateien', 'Geräte', 'Teams']
+
+## 6. Kosten und Lizenzen: ungenutzte Lizenzen (Rechnung, erfundene Zahlen und Preise)
+Gekauft 1300, aktiv 1200, ungenutzt 100 -> 2000 EUR im Monat, 24000 EUR im Jahr
+Preise sind erfunden; echte Preise und Bedingungen stehen bei Microsoft und im Vertrag (nicht geprüft).
+
+## 7. Sicherung und Wiederherstellung: Fristen gegenüber Anforderungen (Vergleich)
+Postfächer         gefordert  30 Tage, vorhanden  30 Tage -> ok
+Dateien            gefordert  90 Tage, vorhanden  93 Tage -> ok
+Teams-Nachrichten  gefordert  30 Tage, vorhanden  14 Tage -> LÜCKE
+Welche Wiederherstellung der Dienst selbst bietet und welche Fristen gelten, wurde nicht geprüft.
+
+## 8. Abschlussprojekt: Gliederung eines Betriebs- und Sicherheitskonzepts (Vorlage mit Prüfung)
+Fertig: 6 von 9 Kapiteln
+Offen: ['Compliance', 'Migration und Kosten', 'Wiederanlauf']
