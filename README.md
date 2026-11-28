@@ -14,6 +14,8 @@ AWS, Microsoft 365, Azure, Entra ID, Intune und Google Cloud. Alles auf Deutsch.
 | [azure-administration](azure-administration/) | Übungsreihe (P27) | Azure-Administration: Abonnements und Ressourcengruppen, Identitäten und RBAC, virtuelle Netzwerke, virtuelle Maschinen und Vorlagen, Speicher, Sicherung und Überwachung, App Service und Container, Richtlinien und Kosten (8 Module, 100 UE; nur Python-Modell ausgeführt und Befehlsprüfung gegen die Azure CLI, nichts in Azure) |
 | [entra-id-und-hybrid-identitaet](entra-id-und-hybrid-identitaet/) | Übungsreihe (P28) | Entra ID und Hybrid-Identität: Mandant und Domänen, Gruppen und Rollen, Entra Connect, Hybrid Join, Mehrfaktor-Authentifizierung (TOTP echt gerechnet), Bedingter Zugriff, PIM im Überblick, Anwendungsregistrierungen und Token (8 Module, 100 UE; Python-Modell, nichts in Entra ID) |
 | [intune-und-autopilot](intune-und-autopilot/) | Übungsreihe (P29) | Intune und Autopilot: MDM und MAM, Registrierung, Autopilot mit Prüfung der Hash-Datei, Konfigurationsprofile, Compliance, Apps, Updates, Zuweisungen und Filter, Fehlersuche (8 Module, 100 UE; Python-Modell, nichts in Intune) |
+| [conditional-access](conditional-access/) | Übungsreihe (A08) | Conditional Access: Zero-Trust-Entwurf, Identität, MFA, Apps, Geräte, Standort, Risiko, Sitzung, Betrieb, Governance, Automation, Migration (12 Module, 105 UE; Python-Modell, nichts in Entra ID ausgeführt) |
+| [microsoft-ms-102](microsoft-ms-102/) | Übungsreihe (A12) | Microsoft 365 Administrator (MS-102): Architektur, Identität, Zugriffsschutz, Apps, Exchange, SharePoint, Teams, Endpoint, Security, Compliance, Betrieb, Automation (12 Module, 114 UE; Python-Modell, nichts in Microsoft 365 ausgeführt) |
 
 
 ## Lizenz
