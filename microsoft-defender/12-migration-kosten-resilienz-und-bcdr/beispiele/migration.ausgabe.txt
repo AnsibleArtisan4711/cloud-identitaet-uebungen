@@ -1,0 +1,40 @@
+
+## 1. Ist-Analyse: Werkzeuge, Lizenzen und Überschneidungen erfassen (echte Auswertung)
+Endpunkt  ['AV-Produkt A', 'EDR C'] -> Überschneidung
+E-Mail    ['Mail-Gateway B'] 
+Web       ['Proxy D'] 
+
+## 2. Migrationsstrategie: Koexistenz, Pilot und Ablösung in Reihenfolge (Ablauf)
+1. Pilot mit 20 Geräten, altes Produkt aktiv (Koexistenz)
+2. Ausschlüsse und Passiv-Modus klären
+3. Welle 1 migrieren, Meldungen vergleichen
+4. Altes Produkt deinstallieren
+5. Restliche Wellen
+
+## 3. Kostenmodell: Lizenz, Betrieb und Einsparung (Rechnung mit erfundenen Preisen)
+Neu: 120000 EUR/Jahr, vorher: 141000 EUR/Jahr, Unterschied 21000 EUR
+
+## 4. Adoption und Training: Schulungsplan je Rolle (Zuordnung und Rechnung)
+SOC-Analysten   8 Personen x 16 h = 128 h
+IT-Betrieb     25 Personen x  4 h = 100 h
+Helpdesk       12 Personen x  2 h =  24 h
+
+## 5. Resilienz: Abhängigkeiten des SecOps-Betriebs dokumentieren (Tabelle)
+Defender-Portal    Fallback: Notfallzugang über zweites Konto, Telefonliste
+Log-Speicher       Fallback: Export der letzten 30 Tage
+Identitätsdienst   Fallback: Notfallkonten außerhalb von Richtlinien
+
+## 6. BCDR für SecOps: Frist je Prozess und Lücken (Rechnung)
+Alarmierung      Soll  1.0 h Ist  0.5 h 
+Gerät isolieren  Soll  1.0 h Ist  4.0 h -> LÜCKE
+Berichte         Soll 24.0 h Ist 12.0 h 
+
+## 7. Kontinuierliche Optimierung: Tuning-Ergebnisse auswerten (Rechnung)
+Regel A  Alarme/Woche 120 ->  40 (-67 %)
+Regel B  Alarme/Woche  30 ->  28 (-7 %)
+
+## 8. 30-60-90-Tage-Roadmap: Maßnahmen nach Zeitfenster ordnen (echte Sortierung)
+Tag 30: MFA-Pflicht für Administratoren, ASR im Audit
+Tag 30: Notfallkonten prüfen
+Tag 60: Alarme in Sentinel einbinden
+Tag 90: Playbooks und Reporting

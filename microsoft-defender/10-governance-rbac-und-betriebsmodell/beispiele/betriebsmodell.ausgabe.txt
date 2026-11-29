@@ -1,0 +1,41 @@
+
+## 1. SecOps-Betriebsmodell: RACI für Erkennung, Reaktion und Behebung (Tabelle)
+Aufgabe        SOC      IT       IAM      Cloud   
+Erkennung      R/A      C        C        C       
+Reaktion       R/A      C        R        R       
+Behebung       C        R/A      R        R       
+
+## 2. RBAC: Rechte je Rolle gegen Least Privilege prüfen (echte Mengenprüfung)
+Analyst  zu viel: ['Richtlinien ändern']
+Admin    zu viel: -
+
+## 3. Policy-Standards: Baseline je Bereich gegen Ist-Stand vergleichen (Auswertung)
+Endpunkt   12 von 12 Einstellungen (100 %) 
+E-Mail      8 von 10 Einstellungen ( 80 %) -> Abweichung
+Identität   8 von  8 Einstellungen (100 %) 
+Apps        3 von  6 Einstellungen ( 50 %) -> Abweichung
+Cloud       9 von  9 Einstellungen (100 %) 
+
+## 4. Ausnahmen: befristet, mit Owner und Risiko (echte Datumsprüfung)
+ASR-Regel 2 für Altsoftware        bis 2027-01-31 Owner=it-clients -> gültig
+Safe-Links-Ausnahme Partnerportal  bis 2026-08-31 Owner=None       -> neu bewerten
+
+## 5. Compliance-Nachweise: Vorfälle, Empfehlungen und Reviews als Belege (Zuordnung)
+Wie wurden Vorfälle bearbeitet?      -> Vorfallsliste mit Status und Zeiten
+Wie werden Schwachstellen behoben?   -> Empfehlungen mit Frist
+Wer überprüft die Rechte?            -> Review-Protokoll
+
+## 6. Change Management: Richtlinienänderung testen, freigeben, versionieren (Ablauf)
+1. Änderung beschreiben
+2. Im Pilot testen (Audit-Modus)
+3. Freigabe durch Owner
+4. Ausrollen mit Kommunikationsplan
+5. Version dokumentieren, Rollback bereit
+
+## 7. Management-Reporting: Kennzahlen mit Ziel auswerten (Rechnung)
+MTTR (Stunden)           Ist   6.5 Ziel   8.0
+Anteil Fehlalarme (%)    Ist  28.0 Ziel  20.0
+Secure Score (%)         Ist  71.0 Ziel  70.0
+
+## 8. Betriebshandbuch: Pflichtabschnitte prüfen (echte Prüfung einer Gliederung)
+Fehlt: ['Eskalation', 'Review-Rhythmus']

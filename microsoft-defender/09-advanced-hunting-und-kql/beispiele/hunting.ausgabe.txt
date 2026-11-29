@@ -1,0 +1,55 @@
+
+## 1. Grundlagen: Hunting-Frage in eine KQL-Abfrage übersetzen (Text) und gleichwertig auswerten (pandas)
+KQL (nicht ausgeführt):
+DeviceProcessEvents
+| where Timestamp > ago(1d) and InitiatingProcessFileName == "winword.exe"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine
+            Zeit Gerät        Prozess   Befehl
+2026-11-29 08:00 PC-01 powershell.exe -enc AAA
+
+## 2. Endpunkt-Tabellen: Prozesskette und Netzwerkverbindung verbinden (Join in pandas)
+KQL (nicht ausgeführt):
+DeviceProcessEvents | where FileName == "rclone.exe"
+| join kind=inner DeviceNetworkEvents on DeviceId | project Timestamp, DeviceName, RemoteIP, SentBytes
+Gerät    Prozess        Ziel  Bytes
+PC-01 rclone.exe 203.0.113.9  90000
+
+## 3. E-Mail- und Identitätstabellen: Kampagne und Anmeldeverlauf (Gruppierung in pandas)
+KQL (nicht ausgeführt): EmailEvents | summarize Empfänger=dcount(RecipientEmailAddress) by SenderFromAddress, Subject
+Absender               Betreff          
+ceo@lab-firma.invalid  Dringend: Zahlung    2
+            Zeit Konto          IP Ergebnis
+2026-11-29 08:20  anna 203.0.113.7   Fehler
+2026-11-29 08:21  anna 203.0.113.7   Erfolg
+
+## 4. Cloud-App-Ereignisse: ungewöhnliche Downloads nach Schwellwert (pandas)
+Konto  Downloads  auffällig
+ anna         12      False
+  ben         14      False
+  cem        480       True
+
+## 5. Methodik: Hypothese, MITRE-Technik und Fehlalarme (Struktur der Jagd)
+{'Hypothese': 'Office startet PowerShell mit kodiertem Befehl', 'Technik': 'Execution (T1059, nach Fachwissen)', 'Datenquelle': 'DeviceProcessEvents', 'Ausnahme': 'bekannte Verwaltungsskripte per Hash ausschließen'}
+
+## 6. Custom Detection: Regel mit Entitätszuordnung und Frequenz festlegen (Dokument, nicht aktiviert)
+{
+ "name": "Office startet kodiertes PowerShell",
+ "frequenz": "stündlich",
+ "schwere": "hoch",
+ "entitäten": {
+  "gerät": "Gerät",
+  "konto": "Konto"
+ },
+ "aktion": "Vorfall anlegen"
+}
+
+## 7. Threat Intelligence: Indikatoren mit den Netzwerkdaten abgleichen (echt)
+PC-01 203.0.113.9 -> Exfiltrationsziel (erfunden)
+PC-02 192.0.2.10 -> kein Treffer
+
+## 8. Operationalisierung: Ergebnis in Vorfall, Ticket und Verbesserung überführen (Ablauf)
+1. Treffer prüfen (wahr/falsch)
+2. Wahr: Vorfall anlegen und Owner setzen
+3. Ticket für Betrieb (Maßnahme)
+4. Abfrage in die Bibliothek mit Beschreibung
+5. Erkennungsregel ableiten

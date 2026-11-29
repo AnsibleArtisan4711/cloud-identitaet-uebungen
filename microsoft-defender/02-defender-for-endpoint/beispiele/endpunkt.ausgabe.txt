@@ -1,0 +1,40 @@
+
+## 1. Architektur: Sensor, Cloud-Dienst und Portal - Datenweg als Kette (Modell)
+Gerät (Sensor) -> Telemetrie -> Cloud-Dienst (Analyse) -> Portal (Alarme, Maßnahmen) -> Maßnahme zurück zum Gerät
+Windows 11           Sensorunterstützung im Modell: ja (nicht geprüft)
+Windows Server 2022  Sensorunterstützung im Modell: ja (nicht geprüft)
+macOS                Sensorunterstützung im Modell: Plattformabhängig (nicht geprüft)
+Linux                Sensorunterstützung im Modell: Plattformabhängig (nicht geprüft)
+
+## 2. Onboarding: Methoden nach Gerätebestand wählen und Pilot planen (Regelmodell)
+Büro-PCs          800 Geräte -> Intune, Pilot mit 40 Geräten
+Server             60 Geräte -> Skript/GPO, Pilot mit 5 Geräten
+Fertigungs-PCs     40 Geräte -> manuell/Skript, Pilot mit 5 Geräten
+
+## 3. Next-Generation Protection: Einstellungsprüfung gegen Soll (erfundene Geräteeinstellungen)
+PC-01  Abweichungen: keine
+PC-02  Abweichungen: ['Cloudschutz', 'Manipulationsschutz']
+
+## 4. Attack Surface Reduction: Audit- gegen Blockmodus - Wirkung auf erfundene Ereignisse
+Regel 1  3 Ereignisse im Audit -> bei Block: 3 Benutzer betroffen -> erst Ausnahmen klären
+Regel 2  1 Ereignisse im Audit -> bei Block: 1 Benutzer betroffen -> kann geblockt werden
+
+## 5. EDR und Alerts: Prozessbaum aus Ereignissen aufbauen (echte Auswertung erfundener Daten)
+explorer.exe
+  winword.exe
+    powershell.exe -enc ...
+      rclone.exe copy ... 203.0.113.9
+Auffällig: Office startet PowerShell mit kodiertem Befehl, danach Kopierwerkzeug zu externer Adresse.
+
+## 6. Automated Investigation: Ergebnisse bewerten und Freigabemodell wählen (Regelmodell)
+Datei A  bösartig    -> automatisch bereinigen
+Datei B  verdächtig  -> Freigabe durch Analyst
+Datei C  sauber      -> keine Aktion
+
+## 7. Isolation und Live Response: Maßnahme, Wirkung und Audit-Eintrag (Modell)
+Gerät isolieren: keine Netzverbindungen außer zum Dienst; Nutzer verliert Arbeitsfähigkeit -> nur nach Abwägung.
+Audit-Eintrag (Modell): {'zeit': '2026-11-29 10:15:00', 'analyst': 'anna', 'aktion': 'isolieren', 'gerät': 'PC-01', 'grund': 'Verdacht Exfiltration'}
+
+## 8. Fehlersuche: Onboarding-Status, Sensor-Gesundheit und Netzwerk prüfen (Prüfreihenfolge)
+{'pol': True, 'dienst': True, 'netz': False, 'zeit': True} -> Ursache: Dienst-URL erreichbar nicht erfüllt
+{'pol': False, 'dienst': True, 'netz': True, 'zeit': True} -> Ursache: Richtlinie angekommen nicht erfüllt

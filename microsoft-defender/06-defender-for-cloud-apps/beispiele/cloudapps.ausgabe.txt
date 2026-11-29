@@ -1,0 +1,39 @@
+
+## 1. CASB-Grundlagen: Discovery, Sanctioning und Session Control den Zielen zuordnen
+Discovery      sichtbar machen, welche Apps genutzt werden
+Sanktionieren  Apps freigeben oder sperren
+Session Control Handlungen in der App steuern
+
+## 2. Cloud Discovery: Proxy-Protokoll auswerten und Schatten-IT aufdecken (echte Auswertung)
+filesharing-x.invalid  2 Benutzer  1680 MB -> nicht freigegeben, prüfen
+notizen-y.invalid      1 Benutzer    90 MB -> nicht freigegeben, prüfen
+crm.lab.example        1 Benutzer   300 MB -> freigegeben
+
+## 3. App Governance: OAuth-Einwilligungen nach Berechtigungsumfang bewerten (Modell)
+Kalender-Helfer (erfunden)   Risiko 1 -> ok
+Mail-Tool (erfunden)         Risiko 9 -> Zustimmung prüfen
+
+## 4. Session Controls: Download in nicht verwalteten Sitzungen sperren (Regelmodell)
+verwaltet  Download  -> erlaubt
+privat     Download  -> blockiert
+privat     Ansicht   -> erlaubt
+
+## 5. Conditional-Access-Integration: riskante Sitzungen in die Proxy-Steuerung leiten (Modell)
+Anmeldung vertrauenswürdig   Risiko niedrig  -> direkt
+Anmeldung aus neuem Land     Risiko mittel   -> über Sitzungssteuerung
+Anmeldung mit Leak-Hinweis   Risiko hoch     -> blockieren
+
+## 6. Richtlinien und Alarme: Schwellen und Alarmqualität (Rechnung)
+Massen-Download > 100 Dateien    Alarme 20, davon Fehlalarme 15 -> Fehlalarmquote 75 %
+Aktivität aus Anonymisierer      Alarme  6, davon Fehlalarme  1 -> Fehlalarmquote 17 %
+
+## 7. SaaS Incident Response: kompromittierte App und Datenabfluss untersuchen (Zeitlinie, echte Sortierung)
+09:10 Zustimmung für Mail-Tool durch anna
+09:12 Massenabruf von Postfach
+09:30 Zugriff widerrufen, Konto zurückgesetzt
+Maßnahmen: App sperren, Token widerrufen, Postfachregeln prüfen, Benutzer informieren.
+
+## 8. Fehlersuche: Proxy-Fluss, Zertifikate und Datenqualität prüfen (Prüfreihenfolge)
+App-Kompatibilität mit Proxy   PRÜFEN
+Zertifikat vertraut            ok
+Protokollformat erkannt        ok

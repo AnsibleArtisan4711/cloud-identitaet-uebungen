@@ -1,0 +1,48 @@
+
+## 1. XDR-Überblick: Signale aus fünf Bereichen zu einem Vorfall korrelieren (Modell, erfundene Alarme)
+anna  3 Alarm(e) -> EIN Vorfall (Korrelation über das Konto)
+ben   1 Alarm(e) -> einzelner Alarm
+-     1 Alarm(e) -> einzelner Alarm
+
+## 2. Einheitliches Portal: Arbeitsbereiche den Aufgaben zuordnen (Zuordnung)
+Vorfall bearbeiten       -> Incidents und Alerts
+Verhalten suchen         -> Advanced Hunting
+Schwachstellen ansehen   -> Exposure Management / Schwachstellenverwaltung
+Regel für Erkennung      -> Custom Detection
+
+## 3. Pre-Breach und Post-Breach: Maßnahmen der Phase zuordnen (Regelmodell)
+Schwachstelle patchen        Pre-Breach
+Härtungsempfehlung umsetzen  Pre-Breach
+Alarm untersuchen            Post-Breach
+Gerät isolieren              Post-Breach
+
+## 4. Lizenzierung und Komponenten: Funktionsumfang je Paket (erfundene Pakete, keine echten Lizenzen)
+Paket Basis  deckt 1 von 4 Anforderungen ab; fehlt: ['CloudApps', 'Identity', 'Office365']
+Paket Plus   deckt 3 von 4 Anforderungen ab; fehlt: ['CloudApps']
+Paket Voll   deckt 4 von 4 Anforderungen ab; fehlt: -
+
+## 5. Tenant- und Rollenmodell: Aufgaben mit minimalen Rechten zuordnen (Modell)
+Alarme ansehen       kleinste Rolle: SOC Tier 1
+Geräte isolieren     kleinste Rolle: SOC Tier 2
+Richtlinien ändern   kleinste Rolle: Sicherheitsadmin
+
+## 6. Datenfluss und Signale: Signalqualität aus Vollständigkeit und Aktualität berechnen (Rechnung)
+Endpunkt-Sensor          Vollständigkeit  98 %  Alter   5 Min -> gut
+E-Mail-Telemetrie        Vollständigkeit  95 %  Alter  15 Min -> gut
+Identität (DC-Sensor)    Vollständigkeit  60 %  Alter 240 Min -> Signalqualität prüfen
+
+## 7. Rolloutstrategie: Wellen mit Pilotgruppe planen und Auswirkung schätzen (Rechnung)
+Pilot IT             +  20 Geräte, gesamt   20 ( 1.3 %)
+Welle 1 Verwaltung   + 180 Geräte, gesamt  200 (13.3 %)
+Welle 2 Vertrieb     + 400 Geräte, gesamt  600 (40.0 %)
+Welle 3 Rest         + 900 Geräte, gesamt 1500 (100.0 %)
+
+## 8. Zielarchitektur: Baseline für Hybrid und Cloud als Prüfliste (Modell)
+[x] Endpunkte onboarded
+[x] Mail-Schutz aktiv
+[ ] DC-Sensoren installiert
+[ ] Cloud-Apps verbunden
+[ ] Cloud-Abonnements verbunden
+[x] Rollen getrennt
+[ ] Berichte geplant
+Erfüllt: 3 von 7

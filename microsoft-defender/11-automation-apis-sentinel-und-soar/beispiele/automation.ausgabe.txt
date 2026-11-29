@@ -1,0 +1,39 @@
+
+## 1. APIs: Vorfälle abfragen, Token und Berechtigung (lokaler Testserver, nicht Defender)
+mit Token   : [{'id': 1, 'status': 'active', 'severity': 'high'}, {'id': 2, 'status': 'resolved', 'severity': 'low'}]
+ohne Token  : HTTP 401
+unbekannter Pfad: HTTP 404
+
+## 2. PowerShell und CLI: wiederkehrende Statusabfrage als Skript (Python-Ersatz, PowerShell nicht ausgeführt)
+PC-01  Active
+PC-02  Inactive
+Inaktive Geräte: ['PC-02']
+
+## 3. Sentinel-Integration: Zuständigkeiten von SIEM und XDR trennen (Zuordnung)
+Endpunkt- und Identitätserkennung        XDR
+Korrelation mit Firewall- und Fremdlogs  SIEM
+Langzeit-Aufbewahrung                    SIEM
+Gerät isolieren                          XDR
+
+## 4. SOAR-Playbooks: Genehmigung vor Remediation (Ablaufmodell)
+hoch, ohne Genehmigung: ['Ticket anlegen', 'Team benachrichtigen', 'Auf Genehmigung warten']
+hoch, genehmigt      : ['Ticket anlegen', 'Team benachrichtigen', 'Gerät isolieren']
+niedrig              : ['Ticket anlegen', 'Team benachrichtigen']
+
+## 5. Custom Detections: Aktion und Entitätszuordnung als Konfiguration prüfen (echte Validierung)
+name       ok
+frequenz   ok
+entitäten  FEHLT oder leer
+schwere    FEHLT oder leer
+
+## 6. Ticketing: Status zwischen XDR und ITSM abgleichen (echte Auswertung)
+Vorfall 1: XDR=active    Ticket=neu        synchron
+Vorfall 2: XDR=resolved  Ticket=in Arbeit  ABWEICHUNG
+
+## 7. Sicherheit der Automation: Geheimnisse und Rechte prüfen (echte Mustersuche)
+2:client_secret=***
+Besser: Managed Identity oder Zertifikat statt Geheimnis im Skript; nur nötige Berechtigungen.
+
+## 8. Drift und Backup: Konfiguration exportieren und gegen Soll vergleichen (echter Vergleich)
+Export (Soll) als Version 1: {"asr_regel_1": "block", "asr_regel_2": "block", "cloudschutz": "an"}
+Abweichungen: {'asr_regel_2': ('block', 'audit')}

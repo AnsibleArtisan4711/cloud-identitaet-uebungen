@@ -1,0 +1,41 @@
+
+## 1. Incident-Queue: Schwere, Status und Owner sortieren (echte Sortierung)
+INC-3  hoch    neu        Owner=None  -> zuweisen
+INC-2  hoch    in Arbeit  Owner=anna  
+INC-1  mittel  neu        Owner=None  -> zuweisen
+
+## 2. Alarm-Korrelation: Alarme über gemeinsame Entitäten gruppieren (echter Union-Find)
+Vorfall mit Alarmen ['A3'] und Entitäten ['ben']
+Vorfall mit Alarmen ['A1', 'A2', 'A4'] und Entitäten ['IP-9', 'PC-01', 'SRV-01', 'anna']
+
+## 3. Untersuchungsgraph: Wurzelursache aus der Zeitlinie ableiten (echte Sortierung)
+10:00 anna    öffnet Anhang
+10:05 PC-01   Makro startet PowerShell
+10:20 SRV-01  Anmeldung mit Konto von anna
+Wurzelursache (Modell): geöffneter Anhang um 10:00.
+
+## 4. Eindämmung: Maßnahmen, Wirkung und Dokumentation (Modell)
+Gerät isolieren    Wirkung: Benutzer arbeitsunfähig        Eintrag im Vorfall: ja
+Konto sperren      Wirkung: Anmeldungen scheitern          Eintrag im Vorfall: ja
+Mail entfernen     Wirkung: Nachricht aus allen Postfächern Eintrag im Vorfall: ja
+
+## 5. Automatisierte Untersuchung: Automatisierungsgrad und Genehmigung entscheiden (Regelmodell)
+Standardgerät  -> automatisch beheben
+Server         -> nur nach Genehmigung
+Führungskraft  -> nur nach Genehmigung
+
+## 6. Attack Disruption: Voraussetzungen und Grenzen (Prüfliste, Modell)
+Mehrere Signalquellen verbunden            ja
+Hohe Sicherheit der Erkennung              ja
+Betroffenes Konto ist ein Notfallkonto     nein: wird nicht automatisch gesperrt
+
+## 7. Nachbereitung: Verbesserungen aus der Zeitlinie ableiten (Liste)
+1. Makros aus dem Internet blockieren   (ASR-Regel)
+2. Meldeweg für Phishing bewerben       (Awareness)
+3. Alarm für kodierte PowerShell        (Erkennung)
+
+## 8. Runbooks: Phishing, Malware, Konto-Kompromittierung, Cloud (Gliederung mit Eskalation)
+Phishing                 Eskalation: ab 3 Empfängern: Vorfall anlegen
+Malware                  Eskalation: bei Domänenkonto: Stufe 2
+Konto-Kompromittierung   Eskalation: sofort Stufe 2
+Cloud-Vorfall            Eskalation: Cloud-Team hinzuziehen

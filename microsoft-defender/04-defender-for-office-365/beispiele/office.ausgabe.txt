@@ -1,0 +1,34 @@
+
+## 1. Bedrohungsmodell: Phishing, Malware, BEC und Spoofing an einer Nachricht erkennen (echte Kopfzeilenauswertung)
+Antwortadresse weicht ab: True
+SPF/DKIM/DMARC: [' spf=fail', ' dkim=none', ' dmarc=fail']
+Einordnung: Spoofing + BEC-Muster (Geldforderung, Dringlichkeit)
+
+## 2. Anti-Phishing: Impersonation-Schutz für VIPs und Domänen (Regelmodell)
+Geschäftsführung   ceo@lab-firma.invalid    -> IMPERSONATION-VERDACHT
+Geschäftsführung   ceo@lab.example          -> ok
+Kollege            kollege@fremd.invalid    -> ok
+
+## 3. Safe Links: URL prüfen, bevor sie geöffnet wird (Modell der Zeitpunkt-des-Klicks-Prüfung)
+https://docs.lab.example/plan                  -> erlaubt
+http://login.lab.example.pruefung.invalid/x    -> BLOCKIEREN (Domäne gehört nicht zu lab.example)
+
+## 4. Safe Attachments: Detonation vor Zustellung gegen Dynamic Delivery (Modell mit Wartezeiten)
+Vertrag.pdf  Analyse  20 s: ohne Dynamic Delivery verzögert sich die ganze Mail; mit Dynamic Delivery kommt der Text sofort, der Anhang nach Prüfung.
+Makro.xlsm   Analyse  90 s: ohne Dynamic Delivery verzögert sich die ganze Mail; mit Dynamic Delivery kommt der Text sofort, der Anhang nach Prüfung.
+
+## 5. Quarantäne und Meldungen: Fehlalarme und Fehlklassifikationen zählen (Rechnung)
+Fehlalarme 12, Treffer 88, übersehen 5 -> Präzision 88.0 %, Trefferquote 94.6 %
+
+## 6. Threat Explorer: Kampagne über Absender, Betreff und Empfänger bündeln (echte Auswertung)
+ceo@lab-firma.invalid    Dringend: Zahlung  3 Empfänger -> Kampagne, nachträglich entfernen
+news@fremd.invalid       Newsletter         1 Empfänger 
+
+## 7. Teams und SharePoint: gemeldete Dateien und Links über Dienste hinweg verfolgen (Modell)
+Datei x.docm   gefunden in SharePoint geteilt in 3 Teams-Kanälen -> überall sperren und Empfänger informieren
+Link y.invalid gefunden in Teams      5 Klicks -> überall sperren und Empfänger informieren
+
+## 8. Mailflow-Fehlersuche: Zustellweg und Richtlinie, die gegriffen hat (echte Auswertung der Received-Zeilen)
+Hop 1: from b.fremd.invalid (198.51.100.4) by a.fremd.invalid
+Hop 2: from a.fremd.invalid (203.0.113.9) by mx.lab.example
+Richtlinie: Anti-Spam=hoch; Aktion=Quarantaene
