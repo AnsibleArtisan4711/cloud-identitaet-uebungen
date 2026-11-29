@@ -16,6 +16,7 @@ AWS, Microsoft 365, Azure, Entra ID, Intune und Google Cloud. Alles auf Deutsch.
 | [intune-und-autopilot](intune-und-autopilot/) | Übungsreihe (P29) | Intune und Autopilot: MDM und MAM, Registrierung, Autopilot mit Prüfung der Hash-Datei, Konfigurationsprofile, Compliance, Apps, Updates, Zuweisungen und Filter, Fehlersuche (8 Module, 100 UE; Python-Modell, nichts in Intune) |
 | [conditional-access](conditional-access/) | Übungsreihe (A08) | Conditional Access: Zero-Trust-Entwurf, Identität, MFA, Apps, Geräte, Standort, Risiko, Sitzung, Betrieb, Governance, Automation, Migration (12 Module, 105 UE; Python-Modell, nichts in Entra ID ausgeführt) |
 | [microsoft-ms-102](microsoft-ms-102/) | Übungsreihe (A12) | Microsoft 365 Administrator (MS-102): Architektur, Identität, Zugriffsschutz, Apps, Exchange, SharePoint, Teams, Endpoint, Security, Compliance, Betrieb, Automation (12 Module, 114 UE; Python-Modell, nichts in Microsoft 365 ausgeführt) |
+| [microsoft-defender](microsoft-defender/) | Übungsreihe (A11) | Microsoft Defender: XDR-Zielbild, Endpoint, Schwachstellen, Office 365, Identity, Cloud Apps, Cloud, Incidents, Advanced Hunting mit KQL (nur als Text), Governance, Automation und Sentinel, Migration und BCDR; 12 Module, 110 Unterrichtseinheiten; Python-Modelle mit erfundenen Daten, nichts auf Microsoft Defender ausgeführt |
 
 
 ## Lizenz
