@@ -17,6 +17,9 @@ AWS, Microsoft 365, Azure, Entra ID, Intune und Google Cloud. Alles auf Deutsch.
 | [conditional-access](conditional-access/) | Übungsreihe (A08) | Conditional Access: Zero-Trust-Entwurf, Identität, MFA, Apps, Geräte, Standort, Risiko, Sitzung, Betrieb, Governance, Automation, Migration (12 Module, 105 UE; Python-Modell, nichts in Entra ID ausgeführt) |
 | [microsoft-ms-102](microsoft-ms-102/) | Übungsreihe (A12) | Microsoft 365 Administrator (MS-102): Architektur, Identität, Zugriffsschutz, Apps, Exchange, SharePoint, Teams, Endpoint, Security, Compliance, Betrieb, Automation (12 Module, 114 UE; Python-Modell, nichts in Microsoft 365 ausgeführt) |
 | [microsoft-defender](microsoft-defender/) | Übungsreihe (A11) | Microsoft Defender: XDR-Zielbild, Endpoint, Schwachstellen, Office 365, Identity, Cloud Apps, Cloud, Incidents, Advanced Hunting mit KQL (nur als Text), Governance, Automation und Sentinel, Migration und BCDR; 12 Module, 110 Unterrichtseinheiten; Python-Modelle mit erfundenen Daten, nichts auf Microsoft Defender ausgeführt |
+| [sharepoint-online-administration-und-support](sharepoint-online-administration-und-support/) | Übungsreihe (P74) | SharePoint Online (Administration und Support): Websites, Berechtigungen, Freigabe, Bibliotheken, OneDrive-Sync, Wiederherstellung, mit Schritt-für-Schritt-Anleitungen (8 Module, 48 UE; Entwurf, nichts ausgeführt) |
+| [microsoft-365-anwendersupport](microsoft-365-anwendersupport/) | Übungsreihe (P75) | Microsoft-365-Anwendersupport: Konten, Lizenzen, Outlook, Postfächer, Teams, OneDrive, Office-Apps, mit Schritt-für-Schritt-Anleitungen (8 Module, 45 UE; Entwurf, nichts ausgeführt) |
+| [mfa-und-passwordless](mfa-und-passwordless/) | Übungsreihe (A10) | MFA und Passwordless aus Support-Sicht: Methoden, Authenticator, TAP, Passkeys, Windows Hello, Umstellung weg von SMS, mit Schritt-für-Schritt-Anleitungen (8 Module, 33 UE; Entwurf, nichts ausgeführt) |
 
 
 ## Lizenz
