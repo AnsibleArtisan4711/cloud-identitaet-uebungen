@@ -13,3 +13,18 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `az rest` (Parameter); `entrasim.py ca` | Parameter **echt** geprüft; Richtlinienformat und Auswertung **Modell**; Lizenzstand aus Suchauszug gelesen | im Test-Tenant Richtlinien zuerst im Modus „Nur Bericht“ anlegen |
 | 07 | `az rest` (Parameter); `entrasim.py pim` | Parameter **echt** geprüft; PIM **Modell**; Lizenzstand aus Suchauszug gelesen | im Test-Tenant mit P2-Lizenz prüfen (Priorität 2) |
 | 08 | `az ad app create`, `az ad app credential reset`, `az ad sp create` (Parameter); `entrasim.py app/token` (RS256 mit PyJWT 2.15.0 und cryptography 50.0.1) | Parameter und Token-Signatur **echt**; Registrierung **Modell**; Token **nicht** von Entra ID | im Test-Tenant echte Registrierung und Token prüfen |
+
+## Ergänzt mit den Schritt-für-Schritt-Anleitungen (04.12.2026)
+
+Teil A (Modellskripte) wurde am 04.12.2026 erneut im Container ausgeführt: alle acht Skripte endeten ohne Fehler (ohne Azure CLI). Teil B wurde **nicht** ausgeführt.
+
+| Modul | Aussage oder Befehl | Status | Was zu prüfen ist |
+|---|---|---|---|
+| 01 | `Get-MgDomain`, `Get-MgUser`; Menüpfade | – | Im Test-Tenant |
+| 02 | `New-MgGroup` mit Regelparametern (Parameternamen gegen Microsoft Learn) | Q | Ausführen; Lizenz |
+| 03 | `Get-ADSyncScheduler`, `Start-ADSyncSyncCycle -PolicyType Delta` | Q | Assistent und Verhalten im Labor |
+| 04 | `dsregcmd /status` und Filter; Spalte „Join type“ | – | Auf Windows |
+| 05 | `Get-MgUserAuthenticationMethod`; Sicherheitsinfo-Seite | – | Im Test-Tenant |
+| 06 | `Get-MgIdentityConditionalAccessPolicy`; Menüpfade, Report-only | – | Im Test-Tenant |
+| 07 | Menüpfad zu PIM | – | Mit passender Lizenz |
+| 08 | App-Registrierung und Geheimnis (Portalweg und Laufzeit gegen Microsoft Learn); `Get-MgApplication` | Q / – | Ausführen |

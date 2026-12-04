@@ -4,6 +4,8 @@
 
 > **Prüfstand, ehrlich:** **Im Cloud-Container ausgeführt, Entra ID und Active Directory nicht.** Echt sind die Prüfung der Befehle gegen die Azure CLI 2.93.0 (Hilfetexte), TOTP nach RFC 6238 (gegen die RFC-Testwerte geprüft) und die Token-Signatur (PyJWT, cryptography); der Rest ist ein Lernmodell (`entrasim.py`). Nicht ausgeführt: Entra-Mandant, Entra Connect, Windows Server, `dsregcmd`, PowerShell, Hyper-V. Von Microsoft Learn wurden nur Suchauszüge zu Lizenzen gelesen. Die Ausgaben stehen in den Ordnern `beispiele/`. Offene Punkte: [`befehle-nicht-bestaetigt.md`](befehle-nicht-bestaetigt.md); Anmerkungen zum Lehrplan: [`lehrplan-korrekturen.md`](lehrplan-korrekturen.md).
 
+> **04.12.2026:** Alle acht Module um „Hintergrund“ und „Schritt für Schritt“ ergänzt (Teil A Modell, Teil B Test-Tenant, **nicht ausgeführt**). Neu: [`werkzeuge-einrichten.md`](werkzeuge-einrichten.md).
+
 ## Umgebung
 
 Ein Domänencontroller `dc1` (Windows Server mit Active Directory) und ein Windows-Client `client1` unter **Hyper-V** am privaten Switch `Lab-Entra` (`10.90.0.0/24`), dazu ein **Test-Tenant** (kein produktiver Tenant; Laufzeit und Kosten vorab prüfen). Das Labor wurde **nicht** aufgebaut. Die Skripte brauchen es nicht und arbeiten unter `/tmp/p28`.

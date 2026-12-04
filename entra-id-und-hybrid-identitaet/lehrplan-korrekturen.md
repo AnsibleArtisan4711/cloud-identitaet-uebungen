@@ -12,3 +12,4 @@ Beim Ausarbeiten und Testen aufgefallene Punkte. Der Lehrplan selbst wurde zusam
 | 6 | 06 | **Richtlinienformat:** Das JSON-Format ist eigen und nicht das von Microsoft Graph; Standorte, Sitzungssteuerung und Authentifizierungsstärken fehlen. | Echte Richtlinien im Modus „Nur Bericht“ erproben. |
 | 7 | 07 | **Priorität:** Modul 7 ist Priorität 2 und enthält das einzige PIM-Thema des Lehrplans; die Grenze von 480 Minuten ist erfunden. | Bei Bedarf an PIM nicht weglassen. |
 | 8 | 08 | **Token:** Aussteller, Zielgruppe und Kennungen sind erfunden; echte Entra-Ansprüche wurden nicht gelesen. Fehlermeldungen stammen von PyJWT 2.15.0. | Echte Token im Test-Tenant mit einem Dekoder lesen. |
+| 9 | alle | **Anleitungen:** Am 04.12.2026 um Teil B (Test-Tenant) ergänzt; der Anmerkung 2 („Portalmenüs nicht beschrieben“) folgend sind diese Menüwege nicht erprobt. | Beim ersten Durchlauf Beschriftungen notieren. |
