@@ -11,3 +11,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 03 | Zuordnung der Methoden zu Authentifizierungsstärken | **Modell**/Fachwissen; die Einteilung legt Microsoft fest | aktuelle Einteilung nachlesen |
 | 07, 08 | Risikostufen, Selbstbehebung, Sitzungssteuerung, Tokenschutz, Echtzeit-Auswertung | **Modell**/Fachwissen; keine Lizenz, kein Dienst | im Testtenant prüfen |
 | 11 | Terraform, PowerShell, Graph | **nicht installiert, nicht ausgeführt**; nur Konzeptmodelle | im Testtenant mit eigenem Zugang üben |
+
+**Nachtrag 14.12.2026:** Alle zwölf Skripte wurden im Cloud-Container erneut ausgeführt; die Ausgaben sind mit `beispiele/` identisch. Die Selbstversuche mit Kopien der Skripte (Module 02 und 12) wurden nicht einzeln ausgeführt. Die Menüwege des Entra Admin Centers stammen aus Microsoft Learn (Stand 14.12.2026) und sind in keinem Tenant ausgeführt; Graph-Endpunkt (Modul 11), KQL (Modul 09) und Terraform wurden nicht gegen die Dokumentation geprüft.
