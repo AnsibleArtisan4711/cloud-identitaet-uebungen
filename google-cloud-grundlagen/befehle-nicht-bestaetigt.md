@@ -13,3 +13,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `ha_modell.py`; `beispiel_cli.txt` (`gcloud sql instances create`, `gcloud sql backups list`) | Modell ausgeführt; CLI: nicht ausgeführt | im Konto testen (Kosten beachten) |
 | 07 | `budget_modell.py`; `beispiel_cli.txt` (`gcloud billing budgets create`, `gcloud logging read`) | Modell ausgeführt; CLI: nicht ausgeführt | Budget im Konto einrichten |
 | 08 | `vergleich.py` | Modell ausgeführt (Status F) | mit Dokumentation belegen |
+
+**Nachtrag 18.12.2026:** die Ausgabe entsprach `beispiele/` ohne Abweichung; es sind vereinfachte Python-Modelle mit erfundenen Werten Nicht ausgeführt: Google-Cloud-Konto, `gcloud`-Befehle aus `beispiel_cli.txt` (Fachwissen, nicht bestätigt), Schreib- und Planungsaufgaben. Im Container war `gcloud` (SDK 570.0.0) vorhanden, wurde aber für die Aufgaben nicht verwendet. Es wurde keine externe Quelle gelesen.
