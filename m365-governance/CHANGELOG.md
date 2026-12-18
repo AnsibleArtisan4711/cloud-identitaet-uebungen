@@ -14,6 +14,7 @@ Alle nennenswerten Änderungen. Format nach [Keep a Changelog](https://keepachan
 
 ### Hinzugefügt
 
+- Übung mit Schritt-für-Schritt-Anleitung (`uebung.md`) in allen 12 Modulen, `werkzeuge-einrichten.md`, `befehle-nicht-bestaetigt.md`, `lehrplan-korrekturen.md` (18.12.2026; PowerShell-Teile nicht ausgeführt)
 - Kapitel des Skripts als Markdown: `skript.md` in jedem Modulordner, `docs/skript-einleitung.md` und `docs/skript-quellenverzeichnis.md` (aus der LaTeX-Quelle umgewandelt, 221 Listings zeichengleich geprüft)
 - Repository-Gerüst: README, Lizenzen (MIT für Code, CC BY 4.0 für Texte), `docs/kennzeichnung.md`, `docs/quellen.md`
 - Testwerkzeuge ohne Pester: `tools/Test-Helper.ps1`, `tools/Mock-MgGraph.ps1` (simulierte Graph-Cmdlets), `tools/Test-Syntax.ps1`, `tools/Invoke-Tests.ps1`, Beispieldaten `tools/fixtures/tenant-klein.json`

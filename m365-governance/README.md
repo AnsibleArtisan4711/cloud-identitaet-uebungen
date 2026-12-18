@@ -11,6 +11,7 @@ Die Reihe folgt dem Skript „M365 Governance – Lernmodule nach Lehrplan“ (1
 - Hinweise zu Datenschutz, Aufbewahrung und anderen rechtlichen Themen sind fachliche Orientierung und keine Rechtsberatung.
 - Viele Governance-Funktionen sind an Lizenzen gebunden. Prüfen Sie die Voraussetzungen vor dem Einsatz.
 - Alle Namen, Adressen und Domains in Beispielen und Testdaten sind erfunden (`example.com`).
+- Zu jedem Modul gibt es eine **Übung mit Schritt-für-Schritt-Anleitung** (`uebung.md`), die durch die acht Aufgaben führt. Die PowerShell-Skripte und Tests wurden dafür **nicht** ausgeführt, weil PowerShell 7 im Cloud-Container nicht verfügbar war; Admin-Center-Menüpfade sind nicht enthalten. Einrichtung: [werkzeuge-einrichten.md](werkzeuge-einrichten.md); offene Punkte: [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md), [lehrplan-korrekturen.md](lehrplan-korrekturen.md).
 
 ## Module
 

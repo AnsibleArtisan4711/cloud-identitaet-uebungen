@@ -22,6 +22,7 @@ Quelle: Skript „M365 Governance – Lernmodule nach Lehrplan“, Modul 10 (Sei
 
 - [aufgaben.md](aufgaben.md): acht Aufgaben (leicht bis schwer)
 - [loesungen.md](loesungen.md): die zugehörigen Lösungen
+- [uebung.md](uebung.md): Übung mit Schritt-für-Schritt-Anleitung (PowerShell-Teile nicht ausgeführt)
 - [beispiele-falsch-richtig.md](beispiele-falsch-richtig.md): kurze Gegenüberstellungen
 - [skript.md](skript.md): das Kapitel des Skripts zu diesem Modul (aus LaTeX umgewandelt)
 - `skripte/`: die Beispielskripte des Moduls
