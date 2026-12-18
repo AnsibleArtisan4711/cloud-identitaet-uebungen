@@ -5,7 +5,7 @@ Lernskript zur Vorbereitung auf die Prüfung **AWS Certified Cloud Practitioner 
 ## Wichtig: Was dieses Repository (noch) ist
 
 - Es enthält das **Skript als Markdown**, ein Kapitel pro Modul (`skript.md`), dazu [Einleitung](docs/skript-einleitung.md) und [Quellenverzeichnis](docs/skript-quellenverzeichnis.md) im Ordner `docs`.
-- Eine eigenständige Übungsreihe mit Aufgaben, Lösungen und Beispieldateien je Modul ist **noch nicht** Teil des Repositories.
+- Zu jedem Modul gibt es eine **Übung mit Schritt-für-Schritt-Anleitung** (`uebung.md`), die durch die praktischen Aufgaben führt; die Wissensfragen stehen als Kontrollfragen mit Musterlösung. Es wurde **nichts gegen AWS ausgeführt** (kein AWS-Konto, keine AWS CLI im Container); JSON-Dokumente wurden auf gültige Syntax geprüft. Kosten und Wirkung von Befehlen vor dem Ausführen im eigenen Übungskonto prüfen. Die Übungsaufgaben am Kapitelende gehören weiter zum Skript. Einrichtung: [werkzeuge-einrichten.md](werkzeuge-einrichten.md); offene Punkte: [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md) und [lehrplan-korrekturen.md](lehrplan-korrekturen.md).
 - Die Codebeispiele (AWS CLI, Richtlinien, Vorlagen) wurden **nicht gegen ein AWS-Konto ausgeführt**. Wer sie nachvollzieht, arbeitet in einem eigenen Testkonto, behält die Kosten im Blick (Budget einrichten) und räumt am Ende auf.
 - Inhalt und Beispiele beruhen auf dem Lehrplan und auf fachlicher Recherche; Preise, Limits und Servicenamen ändern sich bei AWS laufend. Maßgeblich ist die offizielle AWS-Dokumentation.
 - Hinweise zu Datenschutz und anderen rechtlichen Themen sind fachliche Orientierung und keine Rechtsberatung.
