@@ -13,3 +13,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `alarm_modell.py`; `beispiel_cli.txt` (`aws cloudwatch put-metric-alarm|describe-alarms`) | Modell ausgeführt; CLI: nicht ausgeführt | im Konto testen |
 | 07 | `cfn_pruefen.py`; `beispiel_cli.txt` (`aws cloudformation validate-template|create-stack|describe-stack-events`) | Modell ausgeführt (eigene Regeln); CLI: nicht ausgeführt | mit `validate-template` prüfen |
 | 08 | `kosten_modell.py`; `beispiel_cli.txt` (`aws budgets create-budget`, `aws cloudtrail lookup-events`) | Modell ausgeführt; CLI: nicht ausgeführt | Budget im Konto einrichten |
+
+**Nachtrag 18.12.2026:** die Ausgabe entsprach `beispiele/` ohne Abweichung; es sind vereinfachte Python-Modelle mit erfundenen Werten Nicht ausgeführt: AWS-Konto, AWS CLI, CloudFormation, alle Befehle aus `beispiel_cli.txt` (Fachwissen, nicht gegen die Dokumentation geprüft), Schreib- und Planungsaufgaben.  Es wurde keine externe Quelle gelesen.
