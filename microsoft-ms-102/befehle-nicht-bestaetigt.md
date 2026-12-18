@@ -12,3 +12,7 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 05 | Kopfzeilenanalyse mit dem Python-Modul `email` | **echt** ausgeführt auf einer **erfundenen** Nachricht; die Bedeutung der Prüfergebnisse ist Fachwissen | an echten, harmlosen Testnachrichten wiederholen |
 | 10 | Muster für Datenverlust (reguläre Ausdrücke) | **echt** ausgeführt auf erfundenen Texten mit Nullen; keine echten Prüfregeln des Dienstes | mit den Mustern des Dienstes im Testtenant vergleichen |
 | 12 | PowerShell-Module, Graph, Migrationswerkzeuge, Sicherung durch Drittanbieter | **nicht installiert, nicht ausgeführt**; nur Konzeptmodelle | im Testtenant mit eigenem Zugang üben |
+
+**Nachtrag 18.12.2026:** Alle zwölf Skripte (`run_all.sh`) wurden im Cloud-Container (Ubuntu 24.04, Python 3.13) erneut ausgeführt; die Ausgaben stimmten mit `beispiele/` überein. Die Menüwege in den Modulen 1, 3, 5, 6, 8 und 10 und die Befehle in den Modulen 1, 10 und 12 stammen aus Microsoft Learn (abgerufen 18.12.2026) und wurden nicht ausgeführt.
+
+Nicht ausgeführt: Microsoft 365 und alle Dienste, PowerShell, Graph, Schritte im Test-Tenant, Planungs- und Schreibaufgaben.

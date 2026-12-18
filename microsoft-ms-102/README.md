@@ -27,6 +27,12 @@ Es ist kein eigenes Labor vorgegeben; ein Microsoft-365-Testtenant für den opti
 
 Summe 85,5 Stunden.
 
+## Weitere Dateien
+
+- [werkzeuge-einrichten.md](werkzeuge-einrichten.md): Ausstattung für das Labor und für einen Test-Tenant.
+- [befehle-nicht-bestaetigt.md](befehle-nicht-bestaetigt.md) und [lehrplan-korrekturen.md](lehrplan-korrekturen.md).
+- Seit dem 18.12.2026 hat jedes Modul „Hintergrund“ und „Schritt für Schritt“ mit der Kennzeichnung ausgeführt oder nicht ausgeführt je Aufgabe; Menüwege des echten Dienstes sind ausdrücklich nicht ausgeführt.
+
 ## Aufbau eines Moduls
 
 Ordner `NN-kurzname/` mit `README.md`, der Übung `NN.1-….md` (Lernziele, Voraussetzungen, Grundbegriffe, Aufgaben, Hinweise, Kontrollfragen, einklappbare Musterlösung, Erweiterungen, Quellen), den Skripten und Beispieldaten des Moduls und einem Ordner `beispiele/` mit den echten Ausgaben der Läufe. Die Skripte der Module liegen im jeweiligen Modulordner und binden `../lab.sh` ein (Modul 3 zusätzlich `../ca_model.py`). Benötigt: Bash und Python 3. Für den optionalen Teil: ein Microsoft-365-Testtenant (Bedingungen und Lizenzen prüfen).
