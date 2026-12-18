@@ -13,3 +13,5 @@ Prüfliste für den ersten Durchlauf in den Hyper-V-VMs: Befund und Datum eintra
 | 06 | `rbac_policy_modell.py`; `beispiel_cli.txt` (`az role assignment create`, `az policy assignment create`) | Modell ausgeführt; CLI: nicht ausgeführt | im Abonnement testen |
 | 07 | `log_modell.py`; `beispiel_cli.txt` (`az monitor diagnostic-settings create`, `az security pricing list`) | Modell ausgeführt (erfundene Zeilen); CLI: nicht ausgeführt | mit echten Protokollen auswerten |
 | 08 | `diagnose_modell.py`; `beispiel_cli.txt` (`az network watcher test-connectivity`, `az network nic show-effective-route-table`, `az network nic list-effective-nsg`) | Modell ausgeführt; CLI: nicht ausgeführt | im Abonnement testen |
+
+**Nachtrag 18.12.2026:** die Ausgabe entsprach `beispiele/` ohne Abweichung; es sind vereinfachte Python-Modelle mit erfundenen Werten Nicht ausgeführt: Azure-Abonnement, Azure CLI, PowerShell, alle Befehle aus `beispiel_cli.txt` (Fachwissen, nicht bestätigt), Schreib- und Planungsaufgaben.  Es wurde keine externe Quelle gelesen.
